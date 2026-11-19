@@ -2285,6 +2285,10 @@ img {
   object-fit: contain;
 }
 
+.detail-media-grid figure.detail-media-product-white {
+  background: #fff;
+}
+
 .detail-media-grid figure.detail-media-bone-white,
 .detail-media-grid figure.detail-media-bone-white:first-child {
   background: #ffffff;
