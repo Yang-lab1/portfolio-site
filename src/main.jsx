@@ -593,17 +593,30 @@ const projects = [
     image: '/portfolio/momenta-orbit-square.png',
     hiddenFromArchive: true,
     mediaOnlyDetail: true,
-    detailVideo: '/portfolio/momenta-detail-video.m4v',
+    detailVideo: '/portfolio/momenta-touch-video-v2.mp4',
     gallery: [
       '/portfolio/momenta-detail-01.png',
       '/portfolio/momenta-detail-02.png',
       '/portfolio/momenta-detail-03.png',
-      '/portfolio/momenta-detail-04.png',
-      '/portfolio/momenta-detail-05.png',
-      '/portfolio/momenta-detail-06.png',
-      '/portfolio/momenta-detail-07.png',
-      '/portfolio/momenta-detail-08.png',
+      '/portfolio/momenta-touch-dark-04.png',
+      '/portfolio/momenta-touch-dark-05.png',
+      '/portfolio/momenta-touch-dark-06-clean.png',
+      '/portfolio/momenta-touch-dark-07-clean.png',
+      '/portfolio/momenta-touch-dark-08-clean.png',
     ],
+    mediaAnnotations: {
+      '/portfolio/momenta-touch-dark-08-clean.png': [
+        { point: [15, 46], bends: [[12, 14]], label: [7, 14], side: 'left', title: { en: 'Display', zh: '显示屏' } },
+        { point: [36, 53], bends: [[32, 14]], label: [27, 14], side: 'left', title: { en: 'Circuit board', zh: '电路板' } },
+        { point: [42, 53], bends: [[47, 14]], label: [52, 14], side: 'right', title: { en: 'Housing', zh: '机身外壳' } },
+        { point: [58, 57], bends: [[63, 18]], label: [68, 18], side: 'right', title: { en: 'Inner disc', zh: '内部圆片' } },
+        { point: [75, 70], bends: [[80, 26]], label: [85, 26], side: 'right', title: { en: 'Lens elements', zh: '镜片组' } },
+        { point: [86, 68], bends: [[95, 39]], label: [90, 39], side: 'left', title: { en: 'Outer cover', zh: '外盖' } },
+        { point: [17.6, 48], bends: [[13, 84]], label: [8, 84], side: 'left', title: { en: 'Side switch', zh: '侧面开关' } },
+        { point: [30.4, 77], bends: [[34, 90]], label: [39, 90], side: 'right', title: { en: 'Fasteners', zh: '紧固件' } },
+        { point: [62, 67], bends: [[58, 91]], label: [53, 91], side: 'left', title: { en: 'Lens ring', zh: '镜头环' } },
+      ],
+    },
     role: {
       en: 'Product appearance, device CMF direction, hardware scenario rendering',
       zh: '产品外观、设备 CMF 方向、硬件场景渲染',
@@ -5181,7 +5194,16 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
             const narrative = project.id === 'momenta' ? mediaNote : mediaNarrative[index];
             const narrativeTone = typeof narrative === 'object' && narrative?.tone ? narrative.tone : '';
             const annotations = project.mediaAnnotations?.[src] || [];
-            const figureClassName = [getFigureClass(media), annotations.length ? 'detail-media-annotated' : '']
+            const touchCopy = project.id === 'momenta-touch' && index === 3
+              ? { title: { en: 'Capture the moment.', zh: '捕捉此刻。' }, body: { en: 'A camera and screen in one compact form.', zh: '将镜头与屏幕融入小巧机身。' } }
+              : project.id === 'momenta-touch' && index === 4
+                ? { title: { en: 'Two sides. One story.', zh: '两面，讲述同一个故事。' }, body: { en: 'Capture the scene. Experience it through music.', zh: '记录眼前的场景，用音乐感受此刻。' } }
+              : project.id === 'momenta-touch' && index === 5
+              ? { title: { en: 'See the moment.', zh: '看见此刻。' }, body: { en: 'A lens for the world around you.', zh: '用镜头记录身边的世界。' } }
+              : project.id === 'momenta-touch' && index === 6
+                ? { title: { en: 'Simple by design.', zh: '简单，恰到好处。' }, body: { en: 'A tactile switch for straightforward interaction.', zh: '通过侧面开关，轻松开启交互。' } }
+                : null;
+            const figureClassName = [getFigureClass(media), annotations.length ? 'detail-media-annotated' : '', project.id === 'momenta-touch' && index >= 3 ? 'momenta-touch-panel' : '']
               .filter(Boolean)
               .join(' ') || undefined;
             return (
@@ -5199,11 +5221,13 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
                   ) : (
                     <img src={src} width={media?.width} height={media?.height} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
                   )}
+                  {project.id === 'momenta-touch' && (index === 3 || index === 4) ? <img className="momenta-touch-textless-patch" src={`/portfolio/momenta-touch-dark-0${index + 1}-textless.png`} alt="" aria-hidden="true" /> : null}
+                  {touchCopy ? <div className="momenta-touch-copy"><h2>{t(touchCopy.title, lang)}</h2><p>{t(touchCopy.body, lang)}</p></div> : null}
                   {annotations.length ? (
                     <DetailMediaAnnotations
                       annotations={annotations}
                       lang={lang}
-                      motionEnabled={motionEnabled}
+                      motionEnabled={project.id === 'momenta-touch' ? false : motionEnabled}
                       exitOnLeave={project.annotationExitOnLeave}
                       enterFromEdge={project.annotationEnterFromEdge}
                     />
@@ -5212,6 +5236,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
                     <figcaption>{figureLabel}</figcaption>
                   ) : null}
                 </figure>
+                {project.id === 'momenta-touch' && index === 7 ? <div className="momenta-touch-parts-mobile">{annotations.map((item) => <span key={item.title.en}>{t(item.title, lang)}</span>)}</div> : null}
                 {narrative ? (
                   <div className={`detail-media-note${narrativeTone === 'dark' ? ' detail-media-note-dark' : ''}`}>
                     <p>{t(narrative, lang)}</p>
