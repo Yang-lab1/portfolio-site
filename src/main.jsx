@@ -598,14 +598,14 @@ const projects = [
       '/portfolio/momenta-detail-01.png',
       '/portfolio/momenta-detail-02.png',
       '/portfolio/momenta-detail-03.png',
-      '/portfolio/momenta-touch-dark-04.png',
-      '/portfolio/momenta-touch-dark-05.png',
-      '/portfolio/momenta-touch-dark-06-clean.png',
-      '/portfolio/momenta-touch-dark-07-clean.png',
-      '/portfolio/momenta-touch-dark-08-clean.png',
+      '/portfolio/momenta-touch-refined-04.png',
+      '/portfolio/momenta-touch-refined-05.png',
+      '/portfolio/momenta-touch-refined-06.png',
+      '/portfolio/momenta-touch-refined-07.png',
+      '/portfolio/momenta-touch-refined-08.png',
     ],
     mediaAnnotations: {
-      '/portfolio/momenta-touch-dark-08-clean.png': [
+      '/portfolio/momenta-touch-refined-08.png': [
         { point: [15, 46], bends: [[12, 14]], label: [7, 14], side: 'left', title: { en: 'Display', zh: '显示屏' } },
         { point: [36, 53], bends: [[32, 14]], label: [27, 14], side: 'left', title: { en: 'Circuit board', zh: '电路板' } },
         { point: [42, 53], bends: [[47, 14]], label: [52, 14], side: 'right', title: { en: 'Housing', zh: '机身外壳' } },
@@ -5221,13 +5221,12 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
                   ) : (
                     <img src={src} width={media?.width} height={media?.height} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
                   )}
-                  {project.id === 'momenta-touch' && (index === 3 || index === 4) ? <img className="momenta-touch-textless-patch" src={`/portfolio/momenta-touch-dark-0${index + 1}-textless.png`} alt="" aria-hidden="true" /> : null}
                   {touchCopy ? <div className="momenta-touch-copy"><h2>{t(touchCopy.title, lang)}</h2><p>{t(touchCopy.body, lang)}</p></div> : null}
                   {annotations.length ? (
                     <DetailMediaAnnotations
                       annotations={annotations}
                       lang={lang}
-                      motionEnabled={project.id === 'momenta-touch' ? false : motionEnabled}
+                      motionEnabled={motionEnabled}
                       exitOnLeave={project.annotationExitOnLeave}
                       enterFromEdge={project.annotationEnterFromEdge}
                     />
