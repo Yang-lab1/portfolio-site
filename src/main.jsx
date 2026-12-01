@@ -1,4 +1,4 @@
-import { WatchPanel } from './WatchPanel.jsx';
+import { WatchPanel, watchSlides } from './WatchPanel.jsx';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useInView, useMotionValue, useSpring } from 'motion/react';
@@ -738,19 +738,13 @@ const projects = [
     category: 'concept',
     title: { en: 'Xiaomi Smartwatch', zh: '小米手表' },
     type: { en: 'CMF Design', zh: 'CMF 设计' },
-    year: '2019-2020',
+    year: '2022-2023',
     image: '/portfolio/capstone-watch-wall-card.png',
     imageFit: 'contain',
     hiddenFromArchive: true,
     mediaOnlyDetail: true,
     hideDetailMediaLabel: true,
-    gallery: [
-      '/portfolio/heart-bracelet-detail-01.png',
-      { watchPanel: 'ink', src: '/portfolio/cmf-studies/ink-materials.webp' },
-      { watchPanel: 'spec', src: '/portfolio/heart-bracelet-detail-02.png' },
-      '/portfolio/cmf-studies/watch-face.webp',
-      { watchPanel: 'samples', src: '/portfolio/cmf-studies/sample-1.webp' },
-    ],
+    gallery: watchSlides,
     role: { en: 'CMF Design', zh: 'CMF 设计' },
     summary: { en: 'Like deep water, the polished bezel shifts from ink blue to near-black as it turns. The matte strap softens the contrast, while a fine cyan accent marks the side button.', zh: '抛光表圈转动时，色泽如深水般从墨蓝渐近黑色。哑光表带柔化了对比，一抹青色勾勒出侧键。' },
     evidence: { en: ['Watch CMF', 'Watch Face & Side Button', 'Signed Limit Samples'], zh: ['手表 CMF', '表盘与侧键', '限度样签样'] },
@@ -5182,7 +5176,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
         ) : null}
         {detailMedia.length ? (
           detailMedia.map((media, index) => {
-            if (media.watchPanel) return <WatchPanel key={media.watchPanel} panel={media.watchPanel} lang={lang} />;
+            if (media.watchSlide) return <WatchPanel key={media.watchSlide} media={media} lang={lang} />;
             const src = getMediaSrc(media);
             const mediaType = getMediaType(media);
             const mediaLabel = t(getMediaLabel(media), lang);
