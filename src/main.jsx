@@ -1,3 +1,4 @@
+import { WatchPanel } from './WatchPanel.jsx';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useInView, useMotionValue, useSpring } from 'motion/react';
@@ -735,26 +736,25 @@ const projects = [
   {
     id: 'heart-bracelet',
     category: 'concept',
-    title: { en: 'Heart Disease Bracelet Kit', zh: '心脏病手环套件' },
-    type: { en: 'Health Hardware Concept', zh: '健康硬件概念' },
+    title: { en: 'Xiaomi Smartwatch', zh: '小米手表' },
+    type: { en: 'CMF Design', zh: 'CMF 设计' },
     year: '2019-2020',
     image: '/portfolio/capstone-watch-wall-card.png',
     imageFit: 'contain',
     hiddenFromArchive: true,
-    gallery: ['/portfolio/heart-bracelet-detail-01.png', '/portfolio/heart-bracelet-detail-02.png'],
-    role: {
-      en: 'Product concept, kit structure, scenario exploration',
-      zh: '产品概念、套件结构、场景探索',
-    },
-    summary: {
-      en: 'A kit concept for health-support scenarios, included as hardware-thinking evidence rather than a clinical claim.',
-      zh: '面向健康支持场景的套件概念，仅作为硬件思维证据，不作为医疗声明。',
-    },
-    evidence: {
-      en: ['Kit design', 'Scenario framing', 'Hardware concept', 'Non-diagnostic framing'],
-      zh: ['套件设计', '场景框定', '硬件概念', '非诊断表达'],
-    },
-    source: { en: 'Original product image pending; no source-preserving cover generated yet', zh: '原始产品图待补，暂不生成会改变产品形态的封面' },
+    mediaOnlyDetail: true,
+    hideDetailMediaLabel: true,
+    gallery: [
+      '/portfolio/heart-bracelet-detail-01.png',
+      { watchPanel: 'ink', src: '/portfolio/cmf-studies/ink-materials.webp' },
+      { watchPanel: 'spec', src: '/portfolio/heart-bracelet-detail-02.png' },
+      '/portfolio/cmf-studies/watch-face.webp',
+      { watchPanel: 'samples', src: '/portfolio/cmf-studies/sample-1.webp' },
+    ],
+    role: { en: 'CMF Design', zh: 'CMF 设计' },
+    summary: { en: 'Like deep water, the polished bezel shifts from ink blue to near-black as it turns. The matte strap softens the contrast, while a fine cyan accent marks the side button.', zh: '抛光表圈转动时，色泽如深水般从墨蓝渐近黑色。哑光表带柔化了对比，一抹青色勾勒出侧键。' },
+    evidence: { en: ['Watch CMF', 'Watch Face & Side Button', 'Signed Limit Samples'], zh: ['手表 CMF', '表盘与侧键', '限度样签样'] },
+    source: { en: 'LS11-P / Ink Blue', zh: 'LS11-P / 墨蓝' },
   },
   {
     id: 'opera-ruler',
@@ -1278,8 +1278,8 @@ const projectShortCopy = {
     zh: '让辅助饮水更安全自然的日用辅具。',
   },
   'heart-bracelet': {
-    en: 'Health-support kit concept; original product image still pending.',
-    zh: '健康支持套件概念，原始产品图仍待补。',
+    en: 'Xiaomi Smartwatch / LS11-P / Ink Blue',
+    zh: '小米手表 / LS11-P / 墨蓝',
   },
   'opera-ruler': {
     en: 'Cloud-shaped drawing rulers turn Sichuan Opera masks into traceable, combinable cultural play.',
@@ -5182,6 +5182,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
         ) : null}
         {detailMedia.length ? (
           detailMedia.map((media, index) => {
+            if (media.watchPanel) return <WatchPanel key={media.watchPanel} panel={media.watchPanel} lang={lang} />;
             const src = getMediaSrc(media);
             const mediaType = getMediaType(media);
             const mediaLabel = t(getMediaLabel(media), lang);
@@ -5960,7 +5961,7 @@ const agentProjectAliases = {
   momenta: ['momenta', '自动驾驶', '地图', 'map'],
   'cross-ripple': ['水疗', 'watsu', '复健', '训练设备', 'hydrotherapy'],
   'cup-cup': ['cup', '复合转盘', '小家电'],
-  'heart-bracelet': ['心脏病', '手环', '健康辅助', 'bracelet'],
+  'heart-bracelet': ['小米手表', 'Xiaomi Smartwatch', 'LS11-P', 'heart-bracelet'],
   'opera-ruler': ['川剧', '画戏', '云形板', '云形画尺', '儿童', '绘画工具', '文化启蒙', 'Sichuan Opera', 'Huaxi', 'cloud-shaped drawing board'],
   'capstone-device': ['毕业设计', '水疗', '复健', '训练设备'],
   'xiaomi-cmf': ['小米', 'cmf', '骨传导', '耳机', '量产'],
