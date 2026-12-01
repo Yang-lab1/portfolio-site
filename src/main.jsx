@@ -2316,13 +2316,6 @@ const daimaWorkPanels = [
 
 const expansionCards = [
   {
-    id: 'xiaomi-cmf',
-    projectId: 'xiaomi-cmf',
-    label: 'Xiaomi',
-    image: '/portfolio/xiaomi-cmf-orbit-fast.webp',
-    imageFit: 'cover',
-  },
-  {
     id: 'cat-turntable',
     projectId: 'cat-turntable',
     label: 'CatToy',
@@ -2362,13 +2355,6 @@ const expansionCards = [
     projectId: 'momenta-touch',
     label: 'Momenta',
     image: '/portfolio/momenta-orbit-fast.webp',
-    imageFit: 'cover',
-  },
-  {
-    id: 'cmf-electronics',
-    projectId: 'cmf-electronics',
-    label: 'Watch',
-    image: '/portfolio/capstone-watch-orbit-fast.webp',
     imageFit: 'cover',
   },
 ];
