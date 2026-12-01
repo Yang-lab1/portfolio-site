@@ -1,0 +1,57 @@
+.cmf-study {
+  width: 100%;
+  background: #fff;
+  color: #18191b;
+  --study-inset: clamp(20px, 5vw, 84px);
+}
+
+/* Covers fill the viewport. Document frames follow the uncropped image so
+   their callouts retain the coordinates of the original artwork. */
+.detail-media-grid.detail-media-edge {
+  width: 100%;
+  margin-inline: 0;
+}
+.detail-media-grid.detail-media-edge > figure {
+  width: 100%;
+  border: 0;
+}
+.detail-media-grid.detail-media-edge > figure:first-child {
+  height: 100svh;
+  aspect-ratio: auto;
+  padding: 0;
+}
+.detail-media-grid.detail-media-edge > figure:first-child img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.detail-media-grid.detail-media-edge > figure:not(:first-child) {
+  height: auto;
+  aspect-ratio: auto;
+  padding: 0;
+}
+.detail-media-grid.detail-media-edge > figure:not(:first-child) > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: none;
+}
+@media (max-width: 480px) {
+  .detail-media-grid.detail-media-edge {
+    width: calc(100% + 2 * var(--mob-page-x));
+    margin-inline: calc(-1 * var(--mob-page-x));
+  }
+}
+.cmf-diagram-link { display:block; cursor:zoom-in; }
+.cmf-drawings { display:grid; grid-template-columns: 1fr 1fr; align-items:center; }
+.cmf-drawing-controls { padding:1rem; }
+.cmf-view-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem .5rem; margin-top:1rem; }
+.cmf-view-options button { background:#fff; border:0; color:inherit; font:inherit; font-size:.86rem; padding:0; cursor:pointer; }
+.detail-media-grid .cmf-view-options img { display:block; height:auto; aspect-ratio:4/3; object-fit:contain; }
+.cmf-view-options button[aria-pressed="true"] span { font-weight:600; }
+.detail-media-grid .cmf-drawing-stage img { display:block; object-fit:contain; width:100%; height:100%; }
+.cmf-drawing-stage { aspect-ratio:1; }
+
+.detail-media-grid .cmf-diagram-link img { display:block;width:100%;height:auto; }
+@media(max-width:700px){ .cmf-drawings {grid-template-columns:1fr} .cmf-view-options {grid-template-columns:repeat(4,minmax(0,1fr))} }

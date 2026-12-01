@@ -1,3 +1,4 @@
+import {CmfStudy, airDotsCover, study} from './AirDotsStudy.jsx';
 import { WatchPanel, watchSlides } from './WatchPanel.jsx';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -734,6 +735,30 @@ const projects = [
     source: { en: 'Confirmed local folder: Desktop/作品集/旋转圆盘/cup‘s cup', zh: '已确认本地文件夹：Desktop/作品集/旋转圆盘/cup‘s cup' },
   },
   {
+    id: 'xiaomi-airdots-youth',
+    category: 'production',
+    fullBleedGallery: true,
+    title: { en: 'Mi AirDots Youth Edition', zh: '小米 AirDots 青春版' },
+    type: { en: 'CMF / True wireless earphones', zh: 'CMF / 真无线耳机' },
+    year: '2022–2022',
+    image: airDotsCover,
+    imageFit: 'cover',
+    mediaOnlyDetail: true,
+    hideDetailMediaLabel: true,
+    gallery: [
+      { src: airDotsCover, portraitSrc: '/portfolio/cmf-studies/airdots-portrait.png' },
+      { study: 'airdots-board', src: '/portfolio/airdots/11-en.webp' },
+      { study: 'airdots-black', src: '/portfolio/airdots/12-en.webp' },
+      { study: 'airdots-white', src: '/portfolio/airdots/white-en.webp' },
+      study('drawing', 'drawing-perspective'),
+      { study: 'airdots-marking', src: '/portfolio/airdots/14-en.webp' },
+    ],
+    role: { en: 'Colour, materials and finishes', zh: '色彩、材料与表面工艺' },
+    summary: { en: 'A closer look at the finishes, assembly and markings of the AirDots family, ending with the Youth Edition charging case.', zh: '从黑色外壳的光泽开始，沿 AirDots 系列的零件、装配关系，一直看到青春版充电盒底部的镭雕。' },
+    source: { en: 'CMF studies, assembly drawings and marking artwork', zh: 'CMF 设计资料、装配线稿与镭雕图档' },
+    evidence: { en: ['Colour study', 'Part finishes', 'Assembly views', 'Laser marking'], zh: ['色彩研究', '零件工艺', '装配视图', '镭雕图档'] },
+  },
+  {
     id: 'heart-bracelet',
     category: 'concept',
     title: { en: 'Xiaomi Smartwatch', zh: '小米手表' },
@@ -1346,7 +1371,7 @@ const workMenuCategories = [
   {
     id: 'electronics',
     title: { en: 'Consumer Electronics', zh: '电子产品' },
-    projectIds: ['xiaomi-cmf', 'heart-bracelet'],
+    projectIds: ['xiaomi-cmf', 'xiaomi-airdots-youth', 'heart-bracelet'],
   },
   {
     id: 'product-design',
@@ -1378,6 +1403,7 @@ const workMenuProjectLabels = {
   'tcm-kg': 'TCM Knowledge Graph',
   cbs5502: 'Feel NLP',
   'xiaomi-cmf': { en: 'Bone-conduction Earphones', zh: '骨传导耳机' },
+  'xiaomi-airdots-youth': { en: 'AirDots Youth Edition', zh: 'AirDots 青春版' },
   'heart-bracelet': { en: 'Xiaomi Smartwatch', zh: '小米手表' },
   'cat-turntable': 'CatToy',
   'cup-cup': "Cup's Cup",
@@ -5173,7 +5199,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
       {project.id === 'sport' ? (
         <WasteFlowCaseStudy />
       ) : (
-      <section ref={mediaGridRef} className={`detail-media-grid detail-media-${mediaKind} detail-media-project-${project.id}`}>
+      <section ref={mediaGridRef} className={`detail-media-grid detail-media-${mediaKind} detail-media-project-${project.id}${project.fullBleedGallery ? " detail-media-edge" : ""}`}>
         {detailVideo ? (
           <figure className="detail-media-video-frame">
             <video src={detailVideo} autoPlay muted loop playsInline controls preload="metadata" />
@@ -5182,6 +5208,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
         ) : null}
         {detailMedia.length ? (
           detailMedia.map((media, index) => {
+            if (media.study) return <CmfStudy key={media.study} id={media.study} lang={lang} motionEnabled={motionEnabled}/>;
             if (media.watchSlide) return <WatchPanel key={media.watchSlide} media={media} lang={lang} />;
             const src = getMediaSrc(media);
             const mediaType = getMediaType(media);
@@ -5190,7 +5217,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
             const figureLabel = project.hideDetailMediaLabel
               ? ''
               : mediaLabel || (showDefaultFigureLabel ? detailMediaLabel : '');
-            const mobileSrc = detailMobileSources[project.id]?.[src];
+            const mobileSrc = media?.portraitSrc || detailMobileSources[project.id]?.[src];
             const mediaNote = typeof media === 'string' ? null : media?.note || null;
             const narrative = project.id === 'momenta' ? mediaNote : mediaNarrative[index];
             const narrativeTone = typeof narrative === 'object' && narrative?.tone ? narrative.tone : '';
@@ -5216,7 +5243,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
                     <ScrollFrameSequence frames={media.frames || [src]} effect={media.effect} />
                   ) : mobileSrc ? (
                     <picture>
-                      <source media="(max-width: 700px)" srcSet={mobileSrc} />
+                      <source media={media?.portraitSrc ? "(max-aspect-ratio: 3/4)" : "(max-width: 700px)"} srcSet={mobileSrc} />
                       <img src={src} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
                     </picture>
                   ) : (
