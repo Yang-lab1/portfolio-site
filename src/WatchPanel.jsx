@@ -13,7 +13,8 @@ export const watchSlides = [
 }));
 
 export function WatchPanel({ media, lang }) {
-  const src = lang === 'zh' ? media.src.replace('-en.webp', '-zh.webp') : media.src;
+  const artwork = lang === 'zh' ? media.src.replace('-en.webp', '-zh.webp') : media.src;
+  const src = artwork + '?v=web-gallery';
   return <a className="watch-ppt-slide" href={src} target="_blank" rel="noreferrer">
     <img src={src} alt={media.label[lang]} width="2880" height="1620"
       loading={media.watchSlide === 15 ? 'eager' : 'lazy'} />
