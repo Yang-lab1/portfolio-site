@@ -2281,7 +2281,7 @@ const achievementCards = [
   },
 ];
 
-const productShowcaseIds = ['wafer-crusher', 'smart-waste', 'cross-ripple', 'xiaomi-cmf', 'cat-turntable', 'heart-bracelet'];
+const productShowcaseIds = ['wafer-crusher', 'smart-waste', 'cross-ripple', 'xiaomi-cmf', 'cat-turntable', 'xiaomi-airdots-youth', 'heart-bracelet'];
 const digitalCaseIds = ['sport', 'miro', 'palifood', 'momenta'];
 const daimaWorkPanels = [
   {
