@@ -305,12 +305,18 @@
   .work-mega-menu__panel {
     padding: 72px 16px 32px;
     min-height: 0;
+    max-height: 100svh;
+    overflow-y: auto;
   }
 
   .work-mega-menu__grid {
+    width: 100%;
+    min-width: 0;
     grid-template-columns: var(--mob-mega-cols);
     gap: var(--mob-mega-gap);
   }
+
+  .work-mega-menu__column { width: auto; }
 
   .work-mega-menu__column h2 {
     font-size: var(--mob-mega-head);

@@ -1344,9 +1344,14 @@ const workMenuCategories = [
     projectIds: ['offer-quest', 'tcm-kg', 'cbs5502'],
   },
   {
-    id: 'cmf-products',
-    title: 'CMF Products',
-    projectIds: ['xiaomi-cmf', 'cmf-electronics', 'cat-turntable', 'cup-cup'],
+    id: 'electronics',
+    title: { en: 'Consumer Electronics', zh: '电子产品' },
+    projectIds: ['xiaomi-cmf', 'heart-bracelet'],
+  },
+  {
+    id: 'product-design',
+    title: { en: 'Product Design', zh: '产品设计' },
+    projectIds: ['cat-turntable', 'cup-cup'],
   },
   {
     id: 'concept-products',
@@ -1372,8 +1377,8 @@ const workMenuProjectLabels = {
 
   'tcm-kg': 'TCM Knowledge Graph',
   cbs5502: 'Feel NLP',
-  'xiaomi-cmf': 'Bone-conduction Earphones',
-  'cmf-electronics': 'CMF Electronics',
+  'xiaomi-cmf': { en: 'Bone-conduction Earphones', zh: '骨传导耳机' },
+  'heart-bracelet': { en: 'Xiaomi Smartwatch', zh: '小米手表' },
   'cat-turntable': 'CatToy',
   'cup-cup': "Cup's Cup",
   'momenta-touch': 'Momenta Touch',
@@ -3076,6 +3081,7 @@ function App() {
       <WorkMegaMenu
         open={workMenuOpen}
         theme={workMenuTheme}
+        lang={lang}
         onClose={() => setWorkMenuOpen(false)}
         onOpenProject={openProject}
       />
@@ -3240,7 +3246,7 @@ function GooeyNav({ items, initialActiveIndex = 0, onNavigate }) {
   );
 }
 
-function WorkMegaMenu({ open, theme, onClose, onOpenProject }) {
+function WorkMegaMenu({ open, theme, lang, onClose, onOpenProject }) {
   useEffect(() => {
     if (!open) return undefined;
 
@@ -3266,7 +3272,7 @@ function WorkMegaMenu({ open, theme, onClose, onOpenProject }) {
         <div className="work-mega-menu__grid">
           {workMenuCategories.map((category) => (
             <section className="work-mega-menu__column" key={category.id}>
-              <h2>{category.title}</h2>
+              <h2>{t(category.title, lang)}</h2>
               <div className="work-mega-menu__items">
                 {category.projectIds?.map((projectId) => {
                   const project = projects.find((item) => item.id === projectId);
@@ -3281,7 +3287,7 @@ function WorkMegaMenu({ open, theme, onClose, onOpenProject }) {
                         onOpenProject(projectId);
                       }}
                     >
-                      {workMenuProjectLabels[projectId] ?? t(project.title, 'en')}
+                      {t(workMenuProjectLabels[projectId] ?? project.title, lang)}
                     </button>
                   );
                 })}
