@@ -321,6 +321,18 @@ function sanitizeDecision(parsed, candidates, query) {
 }
 
 export default async function handler(req, res) {
+  const siteOrigins = ['https://linyang-portfolio.cn', 'https://www.linyang-portfolio.cn'];
+  if (siteOrigins.includes(req.headers.origin)) {
+    res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
+    res.setHeader('Vary', 'Origin');
+    if (req.method === 'OPTIONS') {
+      res.setHeader('Access-Control-Allow-Methods', 'POST');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.setHeader('Access-Control-Max-Age', '600');
+      return res.status(204).end();
+    }
+  }
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
