@@ -59,7 +59,7 @@ const copy = {
     role: 'Role',
     year: 'Year',
     evidence: 'Evidence',
-    source: 'Source status',
+    source: 'Project details',
     blocked: 'GitHub source pending',
     agentTitle: 'Portfolio Agent',
     agentCopy:
@@ -104,7 +104,7 @@ const copy = {
     role: '角色',
     year: '年份',
     evidence: '证据',
-    source: '来源状态',
+    source: '项目信息',
     blocked: 'GitHub 来源待补',
     agentTitle: '作品 Agent',
     agentCopy: '按主题提问。当前原型会把访客导向匹配的作品，并在全站保留入口。',
@@ -381,7 +381,6 @@ const projects = [
       en: ['Static frontend plus FastAPI backend', 'Supabase auth and database', 'Vercel and ECS deployment path', 'PRD, schema, governance and handoff docs'],
       zh: ['静态前端与 FastAPI 后端', 'Supabase 认证与数据库', 'Vercel 与 ECS 部署路径', 'PRD、Schema、治理与交付文档'],
     },
-    source: { en: 'Confirmed local repo: Desktop/miro', zh: '已确认本地仓库：Desktop/miro' },
   },
   {
     id: 'palifood',
@@ -423,7 +422,6 @@ const projects = [
       en: ['Formal H5 prototype', 'Camera and health feedback flow', 'Mobile visual system', 'Validation screenshots'],
       zh: ['正式 H5 原型', '拍照与健康反馈流程', '移动端视觉系统', '验证截图'],
     },
-    source: { en: 'Confirmed local project: Desktop/拍立食', zh: '已确认本地项目：Desktop/拍立食' },
   },
 
   {
@@ -447,7 +445,6 @@ const projects = [
       en: ['Five-layer network', 'Classical text sources', 'Herb co-occurrence analysis', 'Educational visualization only'],
       zh: ['五层网络', '古籍文本来源', '药材共现分析', '仅作为教育可视化'],
     },
-    source: { en: 'Confirmed local project: CBS5504 final project', zh: '已确认本地项目：CBS5504 final project' },
   },
   {
     id: 'offer-quest',
@@ -475,7 +472,6 @@ const projects = [
       en: ['Dashboard UI', 'Learning map', 'Progress visualization', 'Local prototype screenshots'],
       zh: ['Dashboard 界面', '学习地图', '进度可视化', '本地原型截图'],
     },
-    source: { en: 'Confirmed local source. Keep secondary because it is job-prep oriented.', zh: '已确认本地来源。因偏求职准备，作为次级作品处理。' },
   },
   {
     id: 'sport',
@@ -537,7 +533,7 @@ const projects = [
       en: ['Confirmed introduction video', 'SwiftUI iOS project structure', 'Context and music interaction screens', 'Process slides and prototype evidence'],
       zh: ['\u5df2\u786e\u8ba4\u4ecb\u7ecd\u89c6\u9891', 'SwiftUI iOS \u9879\u76ee\u7ed3\u6784', '\u60c5\u5883\u4e0e\u97f3\u4e50\u4ea4\u4e92\u754c\u9762', '\u6d41\u7a0b\u5e7b\u706f\u7247\u4e0e\u539f\u578b\u8bc1\u636e'],
     },
-    source: { en: 'Public GitHub source: https://github.com/JosicZhou/MOMENTA plus confirmed local presentation and video evidence', zh: '\u516c\u5f00 GitHub \u6765\u6e90\uff1ahttps://github.com/JosicZhou/MOMENTA\uff0c\u5e76\u6709\u672c\u5730\u6c47\u62a5\u4e0e\u89c6\u9891\u8bc1\u636e' },
+    source: { en: 'GitHub · JosicZhou/MOMENTA', zh: 'GitHub · JosicZhou/MOMENTA' },
     mediaNarrative: [
       {
         en: 'The opening frame sets Momenta inside an Apple-native product language before the case moves into the detailed AI music flow.',
@@ -631,7 +627,6 @@ const projects = [
       en: ['Square orbit cover', 'Product video', 'Eight ordered hardware visuals'],
       zh: ['圆盘正方形封面', '产品视频', '八张已排序硬件视觉图'],
     },
-    source: { en: 'Confirmed local folder: Desktop/作品集/momenta', zh: '已确认本地文件夹：Desktop/作品集/momenta' },
   },
   {
     id: 'miro-hardware',
@@ -661,7 +656,6 @@ const projects = [
       en: ['Square orbit cover', 'Compressed product video', 'Four ordered hardware visuals'],
       zh: ['圆盘正方形封面', '压缩产品视频', '四张已排序硬件视觉图'],
     },
-    source: { en: 'Confirmed local folder: Desktop/作品集/旋转圆盘/miro', zh: '已确认本地文件夹：Desktop/作品集/旋转圆盘/miro' },
   },
   {
     id: 'cross-ripple',
@@ -698,7 +692,6 @@ const projects = [
       en: ['User interviews', 'Hydrotherapy scenario mapping', 'Organic ergonomic form', 'Vibration feedback logic'],
       zh: ['用户访谈', '水疗场景映射', '有机人机形态', '振动反馈逻辑'],
     },
-    source: { en: 'Confirmed local folder: Desktop/作品集/旋转圆盘/watsu', zh: '已确认本地文件夹：Desktop/作品集/旋转圆盘/watsu' },
   },
   {
     id: 'cup-cup',
@@ -732,7 +725,6 @@ const projects = [
       en: ['Operation flow', 'Usage comparison', 'Patent-applied direction', 'Assistive-object design'],
       zh: ['操作流程', '使用对比', '专利申请方向', '辅助物件设计'],
     },
-    source: { en: 'Confirmed local folder: Desktop/作品集/旋转圆盘/cup‘s cup', zh: '已确认本地文件夹：Desktop/作品集/旋转圆盘/cup‘s cup' },
   },
   {
     id: 'xiaomi-airdots-youth',
@@ -740,7 +732,7 @@ const projects = [
     fullBleedGallery: true,
     title: { en: 'Mi AirDots Youth Edition', zh: '小米 AirDots 青春版' },
     type: { en: 'CMF / True wireless earphones', zh: 'CMF / 真无线耳机' },
-    year: '2022–2022',
+    year: '2022',
     image: airDotsCover,
     imageFit: 'cover',
     mediaOnlyDetail: true,
@@ -805,7 +797,6 @@ const projects = [
       en: ['Sichuan Opera heritage translation', 'Five-color mask system', 'Modular tracing interaction', 'Animal-form composition'],
       zh: ['川剧非遗转译', '五色脸谱系统', '模块化描摹交互', '动物图形组合'],
     },
-    source: { en: 'Final project boards supplied by the designer', zh: '设计师提供的最终项目展板' },
   },
   {
     id: 'capstone-device',
@@ -829,7 +820,6 @@ const projects = [
       en: ['Device render', 'GLB/STL evidence', 'Scenario video', 'AI service framing'],
       zh: ['设备渲染', 'GLB/STL 证据', '场景视频', 'AI 服务框定'],
     },
-    source: { en: 'Confirmed local source: semester2/capstone', zh: '已确认本地来源：semester2/capstone' },
   },
   {
     id: 'xiaomi-cmf',
@@ -857,7 +847,6 @@ const projects = [
       en: ['Launched product', 'Pantone and material specs', 'Laser engraving process', 'Supplier-facing documentation'],
       zh: ['上市产品', 'Pantone 与材料规格', '镭雕工艺', '供应链文档'],
     },
-    source: { en: 'Confirmed from recovered portfolio evidence', zh: '来自已恢复作品集证据' },
   },
   {
     id: 'cat-turntable',
@@ -886,7 +875,6 @@ const projects = [
       en: ['Mass-produced / launched', 'Pet behavior map', 'Cost-down reuse logic', 'Commercial canvas'],
       zh: ['量产/上市', '宠物行为图谱', '复用降本逻辑', '商业画布'],
     },
-    source: { en: 'Confirmed from recovered portfolio evidence', zh: '来自已恢复作品集证据' },
   },
   {
     id: 'smart-waste',
@@ -918,8 +906,8 @@ const projects = [
       },
       null,
       {
-        en: 'The finished ABS product turns a large industrial process into a meeting-room experience. Yang led form, CMF, internal layout, HMI, and opening logic while coordinating software, electronics, assembly, and suppliers through delivery.',
-        zh: '最终量产的 ABS 产品，把庞大的工业流程带进了会议室。杨林负责造型、CMF、内部布局、人机交互与开合逻辑，并以项目经理身份推动软件、硬件、装配及供应商协同落地。',
+        en: 'The finished ABS product turns a large industrial process into a meeting-room experience. Yang Lin led form, CMF, internal layout, HMI, and opening logic while coordinating software, electronics, assembly, and suppliers through delivery.',
+        zh: '最终量产的 ABS 产品，把庞大的工业流程带进了会议室。林杨负责造型、CMF、内部布局、人机交互与开合逻辑，并以项目经理身份推动软件、硬件、装配及供应商协同落地。',
       },
     ],
     mediaAnnotations: {
@@ -1003,7 +991,6 @@ const projects = [
       en: ['Portable product form', 'Business-use scenario', 'Storage and organization', 'Ordered detail views'],
       zh: ['便携式产品形态', '业务使用场景', '收纳与组织', '按顺序的细节视图'],
     },
-    source: { en: 'Confirmed local folder: Desktop/作品集/旋转圆盘/便携式业务手提箱', zh: '已确认本地文件夹：Desktop/作品集/旋转圆盘/便携式业务手提箱' },
   },
   {
     id: 'wafer-crusher',
@@ -1124,7 +1111,6 @@ const projects = [
       en: ['Static frontend plus FastAPI backend', 'Supabase auth and database', 'Vercel and ECS deployment path', 'PRD, schema, governance and handoff docs'],
       zh: ['静态前端与 FastAPI 后端', 'Supabase 认证与数据库', 'Vercel 与 ECS 部署路径', 'PRD、Schema、治理与交付文档'],
     },
-    source: { en: 'Confirmed local repo: Desktop/miro', zh: '已确认本地仓库：Desktop/miro' },
   },
   {
     id: 'cmf-electronics',
@@ -1149,7 +1135,6 @@ const projects = [
       en: ['CMF decision making', 'Supplier-facing detail', 'Finish specification', 'Production communication'],
       zh: ['CMF 决策', '供应链细节', '表面工艺规格', '生产沟通'],
     },
-    source: { en: 'Recovered portfolio evidence', zh: '已恢复作品集证据' },
   },
   {
     id: 'cbs5502',
@@ -1173,7 +1158,6 @@ const projects = [
       en: ['8,675 raw rows', '421,757 post segments', '18,636 kept feel sentences', '400-row gold review'],
       zh: ['8,675 条原始数据', '421,757 个帖子片段', '18,636 条保留 feel 句', '400 条 Gold Review'],
     },
-    source: { en: 'Confirmed local source: semester2/CBS5502/final project', zh: '已确认本地来源：semester2/CBS5502/final project' },
   },
   {
     id: 'miro-governance',
@@ -1207,7 +1191,6 @@ const projects = [
       en: ['Flow and state maps', 'API/schema docs', 'AI/data governance', 'Deployment checklist'],
       zh: ['流程与状态图', 'API/Schema 文档', 'AI/数据治理', '部署检查清单'],
     },
-    source: { en: 'Confirmed local repo: Desktop/miro', zh: '已确认本地仓库：Desktop/miro' },
   },
   {
     id: 'tcm-systems',
@@ -1230,7 +1213,6 @@ const projects = [
       en: ['Ben Cao Gang Mu', 'Huangdi Neijing', 'Jun-Chen-Zuo-Shi hierarchy', 'ECharts prototypes'],
       zh: ['本草纲目', '黄帝内经', '君臣佐使层级', 'ECharts 原型'],
     },
-    source: { en: 'Confirmed local project: CBS5504', zh: '已确认本地项目：CBS5504' },
   },
 
   {
@@ -1258,7 +1240,6 @@ const projects = [
       en: ['Recognition flow', 'Feedback model', 'Mobile validation', 'Prototype archive'],
       zh: ['识别流程', '反馈模型', '移动端验证', '原型归档'],
     },
-    source: { en: 'Confirmed local project: Desktop/拍立食', zh: '已确认本地项目：Desktop/拍立食' },
   },
 ];
 
@@ -1797,13 +1778,6 @@ caseStudyOverrides.momenta = {
         zh: '本地 Keynote 与原型资料把界面行为和情境信号连接起来，并让案例始终落在软件流程里。',
       },
     },
-    {
-      title: { en: 'Source Boundary', zh: '资料边界' },
-      body: {
-        en: 'The page separates confirmed repository assets from local presentation evidence, without inventing missing repository details.',
-        zh: '页面区分已确认仓库资源与本地展示证据，不编造仓库中没有的信息。',
-      },
-    },
   ],
 };
 
@@ -1834,13 +1808,6 @@ caseStudyOverrides['cross-ripple'] = {
       body: {
         en: 'Vibration and surface rhythm become part of the product language, not an added technical note.',
         zh: '振动与表面节奏被当作产品语言的一部分，而不是附加的技术说明。',
-      },
-    },
-    {
-      title: { en: 'Evidence Boundary', zh: '证据边界' },
-      body: {
-        en: 'The page uses recovered portfolio evidence and avoids generating new product structure from incomplete views.',
-        zh: '页面使用已恢复作品集证据，不从不完整视图中生成新的产品结构。',
       },
     },
   ],
@@ -1937,13 +1904,6 @@ caseStudyOverrides['capstone-device'] = {
       body: {
         en: 'The object is not treated as a standalone gadget; it is framed as an entry point into a guided workflow.',
         zh: '物件不被当作孤立硬件，而是被设定为进入引导流程的入口。',
-      },
-    },
-    {
-      title: { en: 'Form Evidence', zh: '形态证据' },
-      body: {
-        en: 'The page uses confirmed device views, renders, and export evidence to explain the concept without inventing new angles.',
-        zh: '页面使用已确认设备视图、渲染与导出证据来解释概念，不凭空生成新角度。',
       },
     },
     {
@@ -2260,14 +2220,14 @@ const pinnedStories = [
 
 const achievementCards = [
   {
-    value: '51',
-    label: { en: 'Works', zh: '作品入口' },
-    note: { en: 'Portfolio cases across products, interfaces, and systems', zh: '覆盖产品、界面与系统的作品入口' },
+    value: '151',
+    label: { en: 'Works to date', zh: '历年累积作品' },
+    note: { en: 'Across products, interfaces, and systems', zh: '涵盖产品、界面与系统设计' },
   },
   {
     value: '20+',
     label: { en: 'Clients', zh: '客户协作' },
-    note: { en: 'Confirmed in CV, including Siemens, Midea, and Foxconn', zh: '简历确认，含西门子、美的、富士康等' },
+    note: { en: 'Including Siemens, Midea, and Foxconn', zh: '包括西门子、美的、富士康等' },
   },
   {
     value: '12+',
@@ -2277,7 +2237,7 @@ const achievementCards = [
   {
     value: '4',
     label: { en: 'Directions', zh: '能力方向' },
-    note: { en: 'AI, web, industrial design, and CMF evidence', zh: 'AI、Web、工业设计与 CMF 证据' },
+    note: { en: 'AI, web, industrial design, and CMF', zh: 'AI、Web、工业设计与 CMF' },
   },
 ];
 
@@ -2795,7 +2755,6 @@ function getFallbackCaseStudy(project, lang, kind) {
   const title = t(project.title, lang);
   const type = t(project.type, lang);
   const evidence = project.evidence?.[lang] || project.evidence?.en || [];
-  const source = t(project.source, lang);
 
   if (kind === 'product') {
     return {
@@ -2819,13 +2778,6 @@ function getFallbackCaseStudy(project, lang, kind) {
             lang === 'zh'
               ? '页面用草图、模型或源图组织结构关系，避免把产品只呈现为孤立效果图。'
               : 'Sketches, models, or source images are used to explain structural relationships instead of showing the product as an isolated render.',
-        },
-        {
-          title: lang === 'zh' ? '展示边界' : 'Presentation Boundary',
-          body:
-            lang === 'zh'
-              ? `当前证据来源：${source}。没有可靠视图时不生成新的产品形态。`
-              : `Current source: ${source}. New product forms are not generated when reliable views are missing.`,
         },
         {
           title: lang === 'zh' ? '价值证据' : 'Value Evidence',
@@ -2857,13 +2809,6 @@ function getFallbackCaseStudy(project, lang, kind) {
             lang === 'zh'
               ? '页面强调色板、材料、表面处理和工艺细节，而不是只放一张渲染图。'
               : 'The page emphasizes color chips, materials, finish details, and process evidence rather than a single render.',
-        },
-        {
-          title: lang === 'zh' ? '生产沟通' : 'Production Communication',
-          body:
-            lang === 'zh'
-              ? `当前证据来源：${source}。`
-              : `Current source: ${source}.`,
         },
         {
           title: lang === 'zh' ? '结果' : 'Result',
@@ -2900,13 +2845,6 @@ function getFallbackCaseStudy(project, lang, kind) {
           title: lang === 'zh' ? '可视化结果' : 'Visualization Result',
           body: evidence.length ? evidence.join(lang === 'zh' ? '、' : ', ') : t(project.summary, lang),
         },
-        {
-          title: lang === 'zh' ? '边界' : 'Boundary',
-          body:
-            lang === 'zh'
-              ? `当前证据来源：${source}。页面只表达研究和教育价值，不夸大为未验证结论。`
-              : `Current source: ${source}. The page presents research and educational value without overstating unverified conclusions.`,
-        },
       ],
     };
   }
@@ -2932,13 +2870,6 @@ function getFallbackCaseStudy(project, lang, kind) {
           lang === 'zh'
             ? '页面优先呈现入口、主任务、反馈和复盘，而不是堆叠静态界面。'
             : 'The page prioritizes entry, primary task, feedback, and review instead of stacking static screens.',
-      },
-      {
-        title: lang === 'zh' ? '系统逻辑' : 'System Logic',
-        body:
-          lang === 'zh'
-            ? `当前证据来源：${source}。`
-            : `Current source: ${source}.`,
       },
       {
         title: lang === 'zh' ? '价值' : 'Value',
@@ -3499,11 +3430,11 @@ function AboutIntro({ lang }) {
     <section id="about" className="about-profile-section" aria-label={copy[lang].about}>
       <div className="about-profile-grid">
         <figure className="about-profile-portrait">
-          <img src="/portfolio/yang-lin-portrait.webp" alt="Yang Lin portrait" loading="lazy" decoding="async" />
+          <img src="/portfolio/yang-lin-portrait.webp" alt={lang === 'zh' ? '林杨肖像' : 'Yang Lin portrait'} loading="lazy" decoding="async" />
         </figure>
         <div className="about-profile-copy">
           <p className="about-profile-kicker">{copy[lang].aboutIntroKicker}</p>
-          <h2>Yang Lin</h2>
+          <h2>{lang === 'zh' ? '林杨' : 'Yang Lin'}</h2>
           <p className={`about-profile-line is-${lang}`}>
             {introLines.map((line) => (
               <span key={line}>{line}</span>
@@ -4439,9 +4370,7 @@ function WorkCategory({ lang, category, projects: categoryProjects, onOpenProjec
             <div className={`project-media${project.image ? '' : ' project-media-pending'}${project.imageFit === 'contain' ? ' project-media-contain' : ''}`}>
               {project.image ? (
                 <img src={project.image} alt="" draggable="false" loading="lazy" />
-              ) : (
-                <span>{lang === 'zh' ? '资料待补' : 'Source pending'}</span>
-              )}
+              ) : null}
             </div>
             <div className="project-card-copy">
               <span>{t(project.type, lang)}</span>
@@ -5168,14 +5097,10 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
               <dt>{copy[lang].role}</dt>
               <dd>{t(project.role, lang)}</dd>
             </div> : null}
-            <div>
+            {project.source ? <div>
               <dt>{heroCopy.statusLabel}</dt>
-              <dd>
-                {project.blocked ? <strong>{copy[lang].blocked}</strong> : null}
-                {project.blocked ? <br /> : null}
-                {t(project.source, lang)}
-              </dd>
-            </div>
+              <dd>{t(project.source, lang)}</dd>
+            </div> : null}
           </dl>
         </div>
       </section>
@@ -5258,10 +5183,6 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
               </React.Fragment>
             );
           })
-        ) : !detailVideo ? (
-          <figure className="detail-media-pending">
-            <span>{lang === 'zh' ? '干净原图待补' : 'Clean source image pending'}</span>
-          </figure>
         ) : null}
       </section>
       )}
@@ -5278,13 +5199,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
               <span>{lang === 'zh' ? '立即进入网站' : 'Enter live site'}</span>
               <span aria-hidden="true">↓</span>
             </a>
-          ) : (
-            <span className="project-launch-bridge__link project-launch-bridge__link--pending" aria-disabled="true">
-              <span>{lang === 'zh' ? '立即进入网站' : 'Enter live site'}</span>
-              <small>{lang === 'zh' ? '链接待补' : 'Link pending'}</small>
-              <span aria-hidden="true">↓</span>
-            </span>
-          )}
+          ) : null}
         </section>
       ) : null}
       <DetailShowcaseFooter lang={lang} onOpenProject={onOpenProject} motionEnabled={motionEnabled} />
@@ -5820,7 +5735,7 @@ function buildAgentProfileSnapshotV2() {
 
   return {
     displayName: '林杨',
-    englishName: 'Lin Yang',
+    englishName: 'Yang Lin',
     projectCount: publicProjects.length,
     categoryCount: new Set(publicProjects.map((project) => project.category).filter(Boolean)).size,
     focus: {
@@ -5951,13 +5866,13 @@ function buildAgentKnowledgeBaseV2() {
       kind: 'profile',
       title: {
         zh: '林杨个人定位',
-        en: 'Lin Yang profile',
+        en: 'Yang Lin profile',
       },
       content: {
         zh: '林杨是一名复合型设计师，作品集围绕工业设计、AI 交互、CMF、Web 原型与数据系统展开，强调把问题、流程、原型和结果组织成可展示的证据链。',
-        en: 'Lin Yang is a hybrid designer focused on industrial design, AI interaction, CMF, web prototyping, and data systems, with portfolio evidence connecting problems, process, prototypes, and outcomes.',
+        en: 'Yang Lin is a hybrid designer focused on industrial design, AI interaction, CMF, web prototyping, and data systems, with portfolio evidence connecting problems, process, prototypes, and outcomes.',
       },
-      keywords: ['林杨', 'Lin Yang', '能力', '简历', '个人', '设计师', 'AI', 'CMF', '工业设计', 'Web'],
+      keywords: ['林杨', 'Yang Lin', '能力', '简历', '个人', '设计师', 'AI', 'CMF', '工业设计', 'Web'],
     },
   ];
 

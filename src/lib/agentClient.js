@@ -2,8 +2,8 @@ const ALLOWED_MODES = new Set(['navigate', 'answer', 'answer_with_navigation', '
 const REMOTE_TIMEOUT_MS = 9000;
 
 const PROFILE_HINTS = [
-  '\u6797\u6768',
-  'lin yang',
+  '林杨',
+  'yang lin', 'lin yang',
   'linyang',
   '\u4f60\u662f\u8c01',
   '\u662f\u4e00\u4e2a\u4ec0\u4e48\u6837\u7684\u4eba',
@@ -485,7 +485,7 @@ function shouldAttachProjectNavigation(intent, mode) {
 }
 
 function buildProfileAnswer(profile, lang, query) {
-  const displayName = profile?.displayName || 'Lin Yang';
+  const displayName = lang === 'zh' ? profile?.displayName || '林杨' : profile?.englishName || 'Yang Lin';
   const focus = getLocalized(profile?.focus, lang);
   const projectCount = Number(profile?.projectCount || 0);
   const categoryCount = Number(profile?.categoryCount || 0);
@@ -510,7 +510,7 @@ function buildProfileAnswer(profile, lang, query) {
 }
 
 function buildGreetingAnswer(profile, lang) {
-  const displayName = profile?.displayName || (lang === 'zh' ? '\u6797\u6768' : 'Yang');
+  const displayName = lang === 'zh' ? profile?.displayName || '林杨' : profile?.englishName || 'Yang Lin';
 
   if (lang === 'zh') {
     return `\u4f60\u597d\uff0c\u6211\u662f${displayName}\u4e2a\u4eba\u7f51\u7ad9\u91cc\u7684 AI \u4f5c\u54c1\u96c6\u52a9\u624b\u3002\u6211\u53ef\u4ee5\u5e2e\u4f60\u4e86\u89e3\u9879\u76ee\u3001\u80fd\u529b\u65b9\u5411\u3001AI \u4ea7\u54c1\u548c\u5de5\u4e1a\u8bbe\u8ba1\u6848\u4f8b\uff0c\u4e5f\u53ef\u4ee5\u5e26\u4f60\u8df3\u5230\u5bf9\u5e94\u9879\u76ee\u9875\u3002`;
@@ -521,10 +521,10 @@ function buildGreetingAnswer(profile, lang) {
 
 function buildRefusalAnswer(lang) {
   if (lang === 'zh') {
-    return '\u8fd9\u4e2a\u95ee\u9898\u4e0d\u5c5e\u4e8e\u5f53\u524d\u7f51\u7ad9\u5185\u5bb9\u8303\u56f4\uff0c\u6211\u73b0\u5728\u4e3b\u8981\u8d1f\u8d23\u89e3\u8bfb\u6797\u6768\u7684\u4f5c\u54c1\u3001\u9879\u76ee\u548c\u80fd\u529b\u3002\u5982\u679c\u4f60\u60f3\u4e86\u89e3\u67d0\u4e2a AI \u9879\u76ee\u3001\u5de5\u4e1a\u8bbe\u8ba1\u6848\u4f8b\u6216\u4f5c\u54c1\u9875\u9762\uff0c\u6211\u53ef\u4ee5\u9a6c\u4e0a\u5e2e\u4f60\u627e\u3002';
+    return '\u8fd9\u4e2a\u95ee\u9898\u4e0d\u5c5e\u4e8e\u5f53\u524d\u7f51\u7ad9\u5185\u5bb9\u8303\u56f4\uff0c\u6211\u73b0\u5728\u4e3b\u8981\u8d1f\u8d23\u89e3\u8bfb林杨\u7684\u4f5c\u54c1\u3001\u9879\u76ee\u548c\u80fd\u529b\u3002\u5982\u679c\u4f60\u60f3\u4e86\u89e3\u67d0\u4e2a AI \u9879\u76ee\u3001\u5de5\u4e1a\u8bbe\u8ba1\u6848\u4f8b\u6216\u4f5c\u54c1\u9875\u9762\uff0c\u6211\u53ef\u4ee5\u9a6c\u4e0a\u5e2e\u4f60\u627e\u3002';
   }
 
-  return 'That is outside the current site content. I am focused on explaining Yang\'s projects, portfolio, and capabilities. Ask me about an AI project, industrial design case, or page location and I can help right away.';
+  return 'That is outside the current site content. I am focused on explaining Yang Lin\'s projects, portfolio, and capabilities. Ask me about an AI project, industrial design case, or page location and I can help right away.';
 }
 
 function summarizeEvidence(candidate, lang) {
