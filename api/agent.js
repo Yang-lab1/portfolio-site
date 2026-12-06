@@ -1,4 +1,6 @@
-const DEFAULT_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+const configuredModel = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+// The legacy Agnes Flash channel no longer serves this assistant.
+const DEFAULT_MODEL = configuredModel === 'agnes-2.0-flash' ? 'agnes-3.0-flash' : configuredModel;
 const DEFAULT_BASE_URL = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
 
 const DIRECT_OPEN_HINTS = [

@@ -1,5 +1,5 @@
 const ALLOWED_MODES = new Set(['navigate', 'answer', 'answer_with_navigation', 'clarify', 'refusal', 'not_found']);
-const REMOTE_TIMEOUT_MS = 9000;
+const REMOTE_TIMEOUT_MS = 30000;
 
 const PROFILE_HINTS = [
   '林杨',
