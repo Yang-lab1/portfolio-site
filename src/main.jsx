@@ -1,3 +1,4 @@
+import { CaseExperience } from './CaseExperience.jsx';
 import { BonePanel } from './BonePanel.jsx';
 import {CmfStudy, airDotsCover, study} from './AirDotsStudy.jsx';
 import { WatchPanel, watchSlides } from './WatchPanel.jsx';
@@ -896,6 +897,7 @@ const projects = [
       '/portfolio/portable-business-case-05.png',
       '/portfolio/portable-business-case-04.png',
       '/portfolio/portable-business-case-06.png',
+      { caseExperience: true, src: '/portfolio/cmf-studies/action-1.webp' },
     ],
     mediaNarrative: [
       null,
@@ -5124,6 +5126,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
         {detailMedia.length ? (
           detailMedia.map((media, index) => {
             if (media.study) return <CmfStudy key={media.study} id={media.study} lang={lang} motionEnabled={motionEnabled}/>;
+            if (media.caseExperience) return <CaseExperience key="case-experience" lang={lang} />;
             if (media.bonePanel) return <BonePanel key={media.bonePanel} media={media} lang={lang} />;
             if (media.watchSlide) return <WatchPanel key={media.watchSlide} media={media} lang={lang} />;
             const src = getMediaSrc(media);
