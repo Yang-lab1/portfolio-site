@@ -1,3 +1,4 @@
+import { BonePanel } from './BonePanel.jsx';
 import {CmfStudy, airDotsCover, study} from './AirDotsStudy.jsx';
 import { WatchPanel, watchSlides } from './WatchPanel.jsx';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -832,8 +833,11 @@ const projects = [
     wallImageFit: 'cover',
     gallery: [
       { src: '/portfolio/xiaomi-bone-conduction-01.png', className: 'detail-media-fit-light' },
+      { bonePanel: 'graphite', src: '/portfolio/bone-cmf/graphite-materials.webp' },
+      { bonePanel: 'sunrise', src: '/portfolio/bone-cmf/sunrise-materials.webp' },
       { src: '/portfolio/xiaomi-bone-conduction-product.jpg', className: 'detail-media-fit-light detail-media-product-white' },
-      { src: '/portfolio/xiaomi-bone-conduction-02.png', className: 'detail-media-fit-light detail-media-bone-white' },
+      { bonePanel: 'spec', src: '/portfolio/xiaomi-bone-conduction-02.png' },
+      { bonePanel: 'fit', src: '/portfolio/bone-cmf/fit-1.webp' },
     ],
     role: {
       en: 'CMF design, color rationale, material and finish specification',
@@ -5120,6 +5124,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
         {detailMedia.length ? (
           detailMedia.map((media, index) => {
             if (media.study) return <CmfStudy key={media.study} id={media.study} lang={lang} motionEnabled={motionEnabled}/>;
+            if (media.bonePanel) return <BonePanel key={media.bonePanel} media={media} lang={lang} />;
             if (media.watchSlide) return <WatchPanel key={media.watchSlide} media={media} lang={lang} />;
             const src = getMediaSrc(media);
             const mediaType = getMediaType(media);
