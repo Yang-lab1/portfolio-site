@@ -1,5 +1,6 @@
 .detail-media-grid.detail-media-project-xiaomi-cmf { width:100%; margin-inline:0; gap:0; background:#fff; }
 .detail-media-project-xiaomi-cmf > figure { max-width:100%; }
+.bone-cover > svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .bone-board, .bone-spec, .bone-fit { color:#18191b; background:#fff; }
 .bone-board { display:grid; grid-template-columns:minmax(0,58fr) minmax(0,42fr); align-items:center; }
 .bone-board-copy { padding:clamp(20px,3.4vw,66px); padding-right:1.5vw; }

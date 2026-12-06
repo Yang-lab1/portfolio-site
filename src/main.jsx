@@ -833,7 +833,7 @@ const projects = [
     imageFit: 'contain',
     wallImageFit: 'cover',
     gallery: [
-      { src: '/portfolio/xiaomi-bone-conduction-01.png', className: 'detail-media-fit-light' },
+      { bonePanel: 'cover', src: '/portfolio/xiaomi-bone-conduction-01.png', className: 'detail-media-fit-light' },
       { bonePanel: 'graphite', src: '/portfolio/bone-cmf/graphite-materials.webp' },
       { bonePanel: 'sunrise', src: '/portfolio/bone-cmf/sunrise-materials.webp' },
       { src: '/portfolio/xiaomi-bone-conduction-product.jpg', className: 'detail-media-fit-light detail-media-product-white' },
@@ -4934,7 +4934,7 @@ function DetailMediaAnnotations({ annotations, lang, motionEnabled, exitOnLeave 
         >
           <span className="detail-media-callout-dot" aria-hidden="true" />
           <span className="detail-media-callout-label">
-            <span className="detail-media-callout-copy">
+            <span className="detail-media-callout-copy" data-number={String(index + 1).padStart(2, '0')}>
               <strong>{t(annotation.title, lang)}</strong>
               <span>{t(annotation.body, lang)}</span>
             </span>
@@ -5182,6 +5182,14 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
                     <figcaption>{figureLabel}</figcaption>
                   ) : null}
                 </figure>
+                {project.id === 'smart-waste' && annotations.length > 0 && (
+                  <ol className="case-mobile-notes">
+                    {annotations.map(item => <li key={item.title.en}>
+                      <strong>{t(item.title, lang)}</strong>
+                      <p>{t(item.body, lang)}</p>
+                    </li>)}
+                  </ol>
+                )}
                 {project.id === 'momenta-touch' && index === 7 ? <div className="momenta-touch-parts-mobile">{annotations.map((item) => <span key={item.title.en}>{t(item.title, lang)}</span>)}</div> : null}
                 {narrative ? (
                   <div className={`detail-media-note${narrativeTone === 'dark' ? ' detail-media-note-dark' : ''}`}>

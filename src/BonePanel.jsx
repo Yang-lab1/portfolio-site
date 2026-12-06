@@ -84,6 +84,18 @@ function FitStudy({ l }) {
 
 export function BonePanel({ media, lang }) {
   const l = lang === 'zh' ? 1 : 0;
+  if (media.bonePanel === 'cover') {
+    return <figure className="detail-media-fit-light bone-cover">
+      <img src={media.src} alt={l ? '小米骨传导耳机 · 开放律动，畅快运动' : 'Xiaomi Bone Conduction Earphones · Open-ear sound. Freedom to move.'}/>
+      {l === 0 && <svg viewBox="0 0 1920 1080" aria-hidden="true">
+        <image href="/portfolio/bone-cmf/cover-sky.png" x="190" y="350" width="840" height="175"/>
+        <g fill="white" fontFamily="Arial, sans-serif">
+          <text x="202" y="498" fontSize="54" fontWeight="600">Bone Conduction Earphones</text>
+          <text x="202" y="550" fontSize="40">Open-ear sound. Freedom to move.</text>
+        </g>
+      </svg>}
+    </figure>;
+  }
   if (boards[media.bonePanel]) return <MoodBoard id={media.bonePanel} l={l}/>;
   if (media.bonePanel === 'spec') return <ComponentDiagram media={media} l={l}/>;
   return <FitStudy l={l}/>;

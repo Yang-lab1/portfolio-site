@@ -8,7 +8,7 @@ function Photo({ name, alt = '', ...rest }) {
 }
 
 const drawingViews = [
-  ['perspective','Assembly','装配透视'],['top','Top','俯视'],['front','Front','正面'],['right','Right','右视'],
+  ['perspective','Perspective','装配透视'],['top','Top','俯视'],['front','Front','正面'],['right','Right','右视'],
   ['rear','Rear','背面'],['left','Left','左视'],['bottom','Bottom','底面'],
 ];
 function DrawingViews({ l }) {
