@@ -907,13 +907,13 @@ const projects = [
       },
       null,
       {
-        en: 'Two rotary latches make the opening sequence immediately legible, while the internal architecture keeps every module in operational order. The enclosure was refined through 3D-printed validation before moving into ABS production.',
-        zh: '双侧旋转锁扣让开启方式一目了然，内部结构则按真实操作顺序组织各个模块。箱体先通过 3D 打印验证，再以 ABS 工艺完成量产落地。',
+        en: 'I replaced the central latch with two rotary latches to make locking a more deliberate step. Magnets help keep the slim lid closed if the latches are left undone.',
+        zh: '我把中央锁扣改为双侧旋钮，让上锁动作更明确。即使忘了上锁，磁吸也能先稳住薄盖。',
       },
       null,
       {
-        en: 'The finished ABS product turns a large industrial process into a meeting-room experience. Yang Lin led form, CMF, internal layout, HMI, and opening logic while coordinating software, electronics, assembly, and suppliers through delivery.',
-        zh: '最终量产的 ABS 产品，把庞大的工业流程带进了会议室。林杨负责造型、CMF、内部布局、人机交互与开合逻辑，并以项目经理身份推动软件、硬件、装配及供应商协同落地。',
+        en: 'The finished ABS product turns a large industrial process into a meeting-room experience. I led form, CMF, internal layout, HMI, and opening logic while coordinating software, electronics, assembly, and suppliers through delivery.',
+        zh: '最终量产的 ABS 产品，把庞大的工业流程带进了会议室。我负责造型、CMF、内部布局、人机交互与开合逻辑，并以项目经理身份推动软件、硬件、装配及供应商协同落地。',
       },
     ],
     mediaAnnotations: {
