@@ -53,8 +53,8 @@ const copy = {
       'The work connects industrial design, CMF, hardware delivery, AI interaction, web prototypes, and data systems into one evidence structure.',
     aboutIntroKicker: 'Portfolio / Systems / Objects',
     aboutIntroLine: [
-      'I look for hidden order in behavior, technology, and form,',
-      'then shape it into usable products.',
+      'I design interfaces and interactions for AI tools and digital products.',
+      'I also design the forms, materials and finishes of industrial equipment and consumer electronics.',
     ],
     aboutIntroSignals: ['Research', 'Prototype', 'Interface', 'Object'],
     process: 'Process',
@@ -98,8 +98,8 @@ const copy = {
       '这里把工业设计、CMF、硬件推进、AI 交互、Web 原型和数据系统组织成一套连续的证据结构。',
     aboutIntroKicker: '作品集 / 系统 / 物体',
     aboutIntroLine: [
-      '我寻找行为、技术与形态中的隐藏秩序，',
-      '并把它转化为可用的产品。',
+      '我为 AI 工具和数字产品设计界面与交互。',
+      '我也做工业设备和消费电子的造型、材料与表面工艺设计。',
     ],
     aboutIntroSignals: ['研究', '原型', '界面', '物体'],
     process: '过程',
@@ -145,14 +145,14 @@ const moduleIntros = {
   },
   physicalProducts: {
     zh: [
-      '在数字系统之外，',
-      '我也从真实物体、使用场景和制造限制中理解设计。',
-      '这些项目构成了我判断产品的底层经验。',
+      '手提箱如何开合，',
+      '手表的墨蓝色在金属表壳上呈现什么效果？',
+      '我通过结构样机和颜色样品做这些决定，再把设计推进到量产。',
     ],
     en: [
-      'Beyond digital systems,',
-      'I learned design through real objects, use scenarios, and manufacturing limits.',
-      'These projects shaped the foundation of my product judgment.',
+      'How should a case open and close?',
+      'How does ink blue look on a metal watch case?',
+      'I use prototypes and colour samples to make those decisions and carry the designs into production.',
     ],
   },
   projectArchive: {
@@ -2963,7 +2963,14 @@ function App() {
     const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 68;
     const targetOffset = headerHeight + 12;
     const lenis = window.__portfolioLenis;
-    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - targetOffset);
+    const bounds = target.getBoundingClientRect();
+    let distance = bounds.top - targetOffset;
+    if (targetId === 'about') {
+      const copyTop = target.querySelector('.about-profile-copy').getBoundingClientRect().top;
+      // Reveal the lower edge while keeping the introduction below the fixed header.
+      distance = Math.max(distance, Math.min(bounds.bottom - window.innerHeight, copyTop - targetOffset));
+    }
+    const top = Math.max(0, window.scrollY + distance);
 
     if (lenis?.scrollTo) {
       lenis.scrollTo(top, {

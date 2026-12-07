@@ -4307,6 +4307,10 @@ img {
   white-space: nowrap;
 }
 
+.about-profile-line.is-en span {
+  white-space: normal;
+}
+
 .about-profile-signals {
   display: flex;
   flex-wrap: wrap;
