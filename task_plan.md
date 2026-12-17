@@ -1,3 +1,7 @@
+## 2026-12-17 Vertical cabinet detail
+
+- [x] Integrate the vertical cabinet as the fourth industrial carousel entry, using the owner-selected touchscreen PNG and the reviewed static story. Keep other video treatments out of this release.
+
 ## 2026-12-17 Horizontal cabinet detail
 
 - [x] Integrate the approved touchscreen and woven bulk bag images in the horizontal cabinet detail. Compare the built page with the preview at 320, 390, 768 and 1440 px. Verify bilingual navigation, video playback and the timed indicator.

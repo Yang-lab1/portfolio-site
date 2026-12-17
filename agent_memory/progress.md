@@ -1,3 +1,7 @@
+## 2026-12-17 Vertical cabinet detail
+
+The vertical cabinet has its own `vertical-precision-storage` URL. Keep the legacy `ufei-precision-cabinet` route on Miro AI. The approved `select-six.png` is the unmodified owner upload (SHA-256 `8255ffd6f78885d0342923d8d655e81ec0929e199ab871cd97b153251c115e9b`). No video or screen overlay.
+
 ## 2026-12-17 Horizontal cabinet detail
 
 The horizontal cabinet story uses press-six.png with the original panel readouts clipped around the finger on bin 6. Keep bag-woven.png after the indicator. The indicator changes 1.5 seconds after its caption enters view.

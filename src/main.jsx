@@ -24,6 +24,7 @@ import './styles.css';
 import './wasteflow/wasteflow.css';
 import './mobile-spec.css';
 import './mobile.css';
+import { VerticalCabinetStory } from './VerticalCabinetStory.jsx';
 import { CabinetStory } from './CabinetStory.jsx';
 import './cabinet-story.css';
 import { WasteFlowCaseStudy } from './wasteflow/WasteFlowBoard.jsx';
@@ -1098,6 +1099,22 @@ const projects = [
     },
   },
   {
+    id: 'vertical-precision-storage',
+    category: 'production',
+    title: { en: 'Vertical High-Precision Cabinet', zh: '立式高精度柜' },
+    type: { en: 'Industrial Equipment / Material Sorting', zh: '工业设备 / 分类投料' },
+    image: '/portfolio/vertical-precision-storage/workshop.png',
+    gallery: [
+      '/portfolio/vertical-precision-storage/workshop.png',
+      '/portfolio/vertical-precision-storage/select-six.png',
+      '/portfolio/vertical-precision-storage/front.png',
+    ],
+    summary: {
+      en: 'Six numbered compartments share one control panel.',
+      zh: '六个编号仓位，共用一个操作区。',
+    },
+  },
+  {
     id: 'ufei-precision-cabinet',
     category: 'production',
     title: { en: 'Miro AI Rehearsal System', zh: 'Miro AI 演练系统' },
@@ -1364,7 +1381,7 @@ const workMenuCategories = [
   {
     id: 'b2b-products',
     title: 'B2B Products',
-    projectIds: ['smart-waste', 'wafer-crusher', 'horizontal-precision-storage', 'ufei-precision-cabinet', 'miro-hardware'],
+    projectIds: ['smart-waste', 'wafer-crusher', 'horizontal-precision-storage', 'vertical-precision-storage', 'ufei-precision-cabinet', 'miro-hardware'],
   },
   {
     id: 'c2c-products',
@@ -1436,6 +1453,7 @@ const projectKinds = {
   'smart-waste': 'product',
   'wafer-crusher': 'product',
   'horizontal-precision-storage': 'product',
+  'vertical-precision-storage': 'product',
   'ufei-precision-cabinet': 'digital',
   'cmf-electronics': 'cmf',
   cbs5502: 'research',
@@ -2264,7 +2282,7 @@ const achievementCards = [
   },
 ];
 
-const productShowcaseIds = ['wafer-crusher', 'smart-waste', 'horizontal-precision-storage', 'cross-ripple', 'xiaomi-cmf', 'cat-turntable', 'xiaomi-airdots-youth', 'heart-bracelet'];
+const productShowcaseIds = ['wafer-crusher', 'smart-waste', 'horizontal-precision-storage', 'vertical-precision-storage', 'cross-ripple', 'xiaomi-cmf', 'cat-turntable', 'xiaomi-airdots-youth', 'heart-bracelet'];
 const digitalCaseIds = ['sport', 'miro', 'palifood', 'momenta'];
 const daimaWorkPanels = [
   {
@@ -2919,7 +2937,7 @@ function App() {
   const appRef = useRef(null);
   const [lang, setLang] = useState(() => {
     const query = new URLSearchParams(window.location.search);
-    return query.get('project') === 'horizontal-precision-storage' && query.get('lang') === 'zh' ? 'zh' : 'en';
+    return ['horizontal-precision-storage', 'vertical-precision-storage'].includes(query.get('project')) && query.get('lang') === 'zh' ? 'zh' : 'en';
   });
   const [selectedId, setSelectedId] = useState(getProjectIdFromLocation);
   const [pendingScrollTarget, setPendingScrollTarget] = useState(null);
@@ -3061,7 +3079,11 @@ function App() {
         onClose={() => setWorkMenuOpen(false)}
         onOpenProject={openProject}
       />
-      {selected?.id === 'horizontal-precision-storage' ? (
+      {selected?.id === 'vertical-precision-storage' ? (
+        <VerticalCabinetStory project={selected} lang={lang} onBack={closeProject} backLabel={copy[lang].back}>
+          <DetailShowcaseFooter lang={lang} onOpenProject={openProject} motionEnabled={!motion.reduced} />
+        </VerticalCabinetStory>
+      ) : selected?.id === 'horizontal-precision-storage' ? (
         <CabinetStory project={selected} lang={lang} onBack={closeProject} backLabel={copy[lang].back}>
           <DetailShowcaseFooter lang={lang} onOpenProject={openProject} motionEnabled={!motion.reduced} />
         </CabinetStory>
@@ -5943,7 +5965,7 @@ const agentProjectAliases = {
   'cat-turntable': ['猫玩具', '复合转盘', '宠物', 'cat toy'],
   'smart-waste': ['便携式业务手提箱', 'portable business case', '便携', '业务', 'portable'],
   'horizontal-precision-storage': ['卧式高精度柜', '卧式柜', '固废称重', 'horizontal high-precision cabinet'],
-  'ufei-precision-cabinet': ['立式高精度柜', '高精度柜', '精密暂存', '材料暂存', 'UFEI', '优废', '优费', 'precision cabinet'],
+  'vertical-precision-storage': ['立式高精度柜', '立式柜', '高精度柜', '精密暂存', '材料暂存', 'UFEI', '优废', '优费', 'precision cabinet'],
   'cmf-electronics': ['电子产品', 'cmf', '材料档案', '色板'],
   cbs5502: ['cbs5502', '耳机', '量产', '骨传导'],
   'miro-governance': ['miro governance', '系统', '治理', '协作'],
