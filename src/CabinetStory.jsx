@@ -164,6 +164,12 @@ export function CabinetStory({ project, lang, onBack, backLabel, children }) {
               : 'The cabinet weighs workshop scrap and logs it by project. With both hands on the tray, how can the operator tell when to stop without checking the screen?'}
           </p>
         </div>
+        <div className="detail-meta">
+          <dl>
+            <div><dt>{zh ? '年份' : 'Year'}</dt><dd>{project.year}</dd></div>
+            <div><dt>{zh ? '角色' : 'Role'}</dt><dd>{project.role[lang]}</dd></div>
+          </dl>
+        </div>
       </section>
       <section className="detail-media-grid detail-media-product cab-gallery">
         <figure className="cab-workshop">

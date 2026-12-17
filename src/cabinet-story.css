@@ -558,3 +558,14 @@ main.cabinet-review .cab-gallery .cab-signal .lamp-scenes img {
     color: #434347;
   }
 }
+
+@media (min-width: 761px) {
+  .cabinet-review .cab-intro:has(.detail-meta) .detail-title {
+    grid-column: 1;
+  }
+}
+@media (max-width: 760px) {
+  .cabinet-review .cab-intro .detail-meta {
+    margin-top: 20px;
+  }
+}
