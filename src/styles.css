@@ -1723,14 +1723,14 @@ img {
 }
 
 /* Preserve each approved source ratio without cropping the equipment or adding side bars. */
-.detail-media-grid.detail-media-project-wafer-crusher figure.detail-media-native-frame,
-.detail-media-grid.detail-media-project-wafer-crusher figure.detail-media-native-frame:first-child {
+.detail-media-grid:is(.detail-media-project-wafer-crusher, .detail-media-project-vertical-precision-storage) figure.detail-media-native-frame,
+.detail-media-grid:is(.detail-media-project-wafer-crusher, .detail-media-project-vertical-precision-storage) figure.detail-media-native-frame:first-child {
   height: auto;
   aspect-ratio: auto;
   background: #111;
 }
 
-.detail-media-grid.detail-media-project-wafer-crusher figure.detail-media-native-frame img {
+.detail-media-grid:is(.detail-media-project-wafer-crusher, .detail-media-project-vertical-precision-storage) figure.detail-media-native-frame img {
   display: block;
   width: 100%;
   height: auto;
@@ -5499,3 +5499,11 @@ body.is-palifood-showcase-active .language-toggle {
 }
 .detail-media-project-momenta-touch .detail-media-callout-label strong { font-size: clamp(13px, 1.1vw, 19px); font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
 .detail-media-grid.detail-media-project-momenta-touch .momenta-touch-panel img.momenta-touch-textless-patch { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; -webkit-mask-image: linear-gradient(to right, #000 0%, #000 41.8%, transparent 43.3%); mask-image: linear-gradient(to right, #000 0%, #000 41.8%, transparent 43.3%); }
+
+.detail-media-grid.detail-media-project-vertical-precision-storage figure.detail-media-product-white {
+  background: #fff;
+}
+
+.detail-media-grid.detail-media-project-vertical-precision-storage figure + figure {
+  border-top: 0;
+}

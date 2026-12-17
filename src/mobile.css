@@ -506,15 +506,15 @@
     font-size: var(--mob-t-body);
   }
 
-  .detail-page[data-project-id='wafer-crusher'] .detail-meta div {
+  .detail-page:is([data-project-id='wafer-crusher'],[data-project-id='vertical-precision-storage']) .detail-meta div {
     display: block;
   }
 
-  .detail-page[data-project-id='wafer-crusher'] .detail-meta dt {
+  .detail-page:is([data-project-id='wafer-crusher'],[data-project-id='vertical-precision-storage']) .detail-meta dt {
     margin-bottom: 8px;
   }
 
-  .detail-page[data-project-id='wafer-crusher'] .detail-meta dd {
+  .detail-page:is([data-project-id='wafer-crusher'],[data-project-id='vertical-precision-storage']) .detail-meta dd {
     overflow-wrap: anywhere;
   }
 
@@ -633,3 +633,15 @@
   }
 
 } /* @media */
+
+@media (max-width: 480px) {
+  /* Keep the six-character cabinet title on one line in the existing two-column header. */
+  html[lang='zh'] .detail-page[data-project-id='vertical-precision-storage'] .detail-title h1 {
+    margin-right: calc(-1 * var(--mob-2d-gap) - 3px);
+    letter-spacing: -0.035em;
+  }
+
+  .detail-page[data-project-id='vertical-precision-storage'] .detail-meta dd {
+    text-wrap: balance;
+  }
+}

@@ -1,3 +1,7 @@
+## 2026-12-17 Vertical cabinet layout
+
+- [x] Apply the owner-approved shared industrial detail layout for the vertical cabinet and remove the superseded standalone layout.
+
 ## 2026-12-17 Vertical cabinet detail
 
 - [x] Integrate the vertical cabinet as the fourth industrial carousel entry, using the owner-selected touchscreen PNG and the reviewed static story. Keep other video treatments out of this release.

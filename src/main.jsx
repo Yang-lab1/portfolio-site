@@ -24,7 +24,6 @@ import './styles.css';
 import './wasteflow/wasteflow.css';
 import './mobile-spec.css';
 import './mobile.css';
-import { VerticalCabinetStory } from './VerticalCabinetStory.jsx';
 import { CabinetStory } from './CabinetStory.jsx';
 import './cabinet-story.css';
 import { WasteFlowCaseStudy } from './wasteflow/WasteFlowBoard.jsx';
@@ -1104,10 +1103,40 @@ const projects = [
     title: { en: 'Vertical High-Precision Cabinet', zh: '立式高精度柜' },
     type: { en: 'Industrial Equipment / Material Sorting', zh: '工业设备 / 分类投料' },
     image: '/portfolio/vertical-precision-storage/workshop.png',
+    mediaOnlyDetail: true,
+    hideDetailMediaLabel: true,
+    detailLead: {
+      en: "I grouped the screen, card reader and scanner on the left, leaving the right side for six numbered compartments. Operators can find the right inlet without leaving the front of the cabinet.",
+      zh: "我把屏幕、刷卡区和扫码器集中在左侧，右侧留给六个仓位。操作员站在柜前，就能对照编号找到投料口。",
+    },
+    source: { en: "Small inlets, full doors", zh: "投料开小口，清运开大门" },
     gallery: [
-      '/portfolio/vertical-precision-storage/workshop.png',
-      '/portfolio/vertical-precision-storage/select-six.png',
-      '/portfolio/vertical-precision-storage/front.png',
+      {
+        src: '/portfolio/vertical-precision-storage/workshop.png',
+        width: 1672, height: 941,
+        className: 'detail-media-native-frame',
+        alt: { en: 'Vertical High-Precision Cabinet', zh: '立式高精度柜' },
+      },
+      {
+        src: '/portfolio/vertical-precision-storage/select-six.png',
+        width: 1671, height: 941,
+        className: 'detail-media-native-frame',
+        alt: { en: "The operator selects compartment 6 for stainless steel", zh: "操作员在屏幕上轻触 6 号不锈钢选项" },
+      },
+      {
+        src: '/portfolio/vertical-precision-storage/front.png',
+        width: 2560, height: 1440,
+        className: 'detail-media-native-frame detail-media-product-white',
+        alt: { en: "Six doors, each with a smaller inlet near the top", zh: "六扇编号柜门，每扇门上方各有一个小投料口" },
+      },
+    ],
+    mediaNarrative: [
+      null,
+      {
+        en: "Operators pour material through the small inlet near the top of each door. The full door opens only for collection.",
+        zh: "平时，操作员从柜门上方的小口倒入物料。只有清运时，才需要打开整扇柜门。",
+      },
+      null,
     ],
     summary: {
       en: 'Six numbered compartments share one control panel.',
@@ -3079,11 +3108,7 @@ function App() {
         onClose={() => setWorkMenuOpen(false)}
         onOpenProject={openProject}
       />
-      {selected?.id === 'vertical-precision-storage' ? (
-        <VerticalCabinetStory project={selected} lang={lang} onBack={closeProject} backLabel={copy[lang].back}>
-          <DetailShowcaseFooter lang={lang} onOpenProject={openProject} motionEnabled={!motion.reduced} />
-        </VerticalCabinetStory>
-      ) : selected?.id === 'horizontal-precision-storage' ? (
+      {selected?.id === 'horizontal-precision-storage' ? (
         <CabinetStory project={selected} lang={lang} onBack={closeProject} backLabel={copy[lang].back}>
           <DetailShowcaseFooter lang={lang} onOpenProject={openProject} motionEnabled={!motion.reduced} />
         </CabinetStory>
@@ -5219,7 +5244,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
                       <img src={src} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
                     </picture>
                   ) : (
-                    <img src={src} width={media?.width} height={media?.height} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
+                    <img src={src} width={media?.width} height={media?.height} alt={t(media?.alt, lang)} loading={index === 0 ? 'eager' : 'lazy'} />
                   )}
                   {touchCopy ? <div className="momenta-touch-copy"><h2>{t(touchCopy.title, lang)}</h2><p>{t(touchCopy.body, lang)}</p></div> : null}
                   {annotations.length ? (
@@ -5292,7 +5317,7 @@ function getDetailHeroCopy(project, lang, caseStudy) {
   return {
     kicker: t(project.type, lang),
     title: t(project.title, lang),
-    summary: project.mediaOnlyDetail ? t(project.summary, lang) : caseStudy.headline,
+    summary: project.mediaOnlyDetail ? t(project.detailLead || project.summary, lang) : caseStudy.headline,
     statusLabel: copy[lang].source,
   };
 }

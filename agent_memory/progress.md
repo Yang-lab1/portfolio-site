@@ -1,3 +1,7 @@
+## 2026-12-17 Vertical cabinet layout
+
+The owner approved the shared industrial ProjectDetail layout for vertical-precision-storage. Keep the back button and introduction before the full-width workshop, original touchscreen PNG and front view. Do not use the horizontal cabinet film opener on this project.
+
 ## 2026-12-17 Vertical cabinet detail
 
 The vertical cabinet has its own `vertical-precision-storage` URL. Keep the legacy `ufei-precision-cabinet` route on Miro AI. The approved `select-six.png` is the unmodified owner upload (SHA-256 `8255ffd6f78885d0342923d8d655e81ec0929e199ab871cd97b153251c115e9b`). No video or screen overlay.
