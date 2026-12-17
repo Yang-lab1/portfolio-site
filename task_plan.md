@@ -1,3 +1,7 @@
+## 2026-12-17 Horizontal cabinet detail
+
+- [x] Integrate the approved touchscreen and woven bulk bag images in the horizontal cabinet detail. Compare the built page with the preview at 320, 390, 768 and 1440 px. Verify bilingual navigation, video playback and the timed indicator.
+
 # Portfolio Site Recovery Plan
 
 ### 2026-10-08 Wafer Crusher release

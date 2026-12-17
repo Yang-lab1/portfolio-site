@@ -52,13 +52,9 @@ export function CabinetStory({ project, lang, onBack, backLabel, children }) {
           continue;
         }
         if (out && !signal.classList.contains('lit-red')) reset();
-        if (rect.top > vh * 0.8 && !signal.classList.contains('lit-red')) {
-          reset();
-          continue;
-        }
         if (!visible || pending || document.hidden || !red.complete || !red.naturalWidth) continue;
         pending = true;
-        timer = setTimeout(showRed, gentle.matches ? 80 : 1900);
+        timer = setTimeout(showRed, gentle.matches ? 80 : 1500);
       }
     }
     function check() {
@@ -182,25 +178,34 @@ export function CabinetStory({ project, lang, onBack, backLabel, children }) {
             }
           />
         </figure>
-        <figure className="cab-panel">
+        <figure className="cab-touch">
           <img
-            src={imageRoot + 'panel.png'}
-            width="2560"
-            height="1440"
+            src={imageRoot + 'press-six.png'}
+            width="1671"
+            height="941"
             alt={
               zh
-                ? '前面板从左至右设有标签出口、扫码器和刷卡区、显示屏'
-                : 'Label outlet on the left, scanner and card reader in the middle, display on the right'
+                ? '食指点选屏幕上的 6 号不锈钢仓位'
+                : 'An index finger selecting bin 6 for stainless steel'
             }
           />
-          <div className="cab-copy">
-            <h2>{zh ? '站着就能看清屏幕' : 'A display angled up'}</h2>
-            <p>
-              {zh
-                ? '操作面板向上倾斜，朝向站在柜前的人。扫过托盘上的项目码，操作员就能在右侧屏幕上核对项目，再刷卡开盖。'
-                : 'The panel tilts up so the display is easy to read while standing. After scanning the code on the tray, the operator checks the project on the right-hand screen and taps a card to open the lid.'}
-            </p>
-          </div>
+          <svg className="cab-display-source" viewBox="0 0 1671 941" aria-hidden="true" focusable="false">
+            <defs>
+              {/* Keep the original six readouts behind the fingertip. */}
+              <clipPath id="cab-reading-area">
+                <path d="M957.5 385.5 L1386 406.8 L1374 560.5 L1276 555 Q1240 522 1227 522 Q1205 520 1206 551 L946 537 Z" />
+              </clipPath>
+              <linearGradient id="cab-glass" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="#101819" stopOpacity=".13"/>
+                <stop offset=".22" stopColor="#152027" stopOpacity=".075"/>
+                <stop offset="1" stopColor="#121612" stopOpacity=".18"/>
+              </linearGradient>
+            </defs>
+            <g clipPath="url(#cab-reading-area)">
+              <image href={imageRoot + 'panel.png'} width="2560" height="1440" transform="matrix(0.8760038 0.0682014 0.0656869 1.1548607 -548.0717586 -571.2855349)" />
+              <rect x="945" y="384" width="444" height="178" fill="url(#cab-glass)"/>
+            </g>
+          </svg>
         </figure>
         <figure className="cab-load with-worker">
           <img
@@ -262,6 +267,22 @@ export function CabinetStory({ project, lang, onBack, backLabel, children }) {
                 </>
               )}
             </p>
+          </div>
+        </figure>
+        <figure className="cab-liner">
+          <img
+            src={imageRoot + 'bag-woven.png'}
+            width="1672"
+            height="941"
+            alt={
+              zh
+                ? '黄色前门打开，带脚轮的内桶已拉出。新吨袋的袋口翻套在桶沿上，两条吊带垂在桶外。'
+                : 'A fresh woven bulk bag sits in the wheeled bin in front of the open yellow door. Two lifting loops hang over the rim.'
+            }
+          />
+          <div className="cab-copy">
+            <h2>{zh ? '拉出内桶，换上吨袋' : 'Changing the bulk bag'}</h2>
+            <p>{zh ? '前门打开后，拉出带脚轮的内桶。取走满袋，把新吨袋的袋口翻套在桶沿上，再推回内桶。' : 'Open the front door and roll the bin out. Remove the full bag, fold the new bag over the rim and roll the bin back in.'}</p>
           </div>
         </figure>
       </section>

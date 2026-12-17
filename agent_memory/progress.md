@@ -1,3 +1,7 @@
+## 2026-12-17 Horizontal cabinet detail
+
+The horizontal cabinet story uses press-six.png with the original panel readouts clipped around the finger on bin 6. Keep bag-woven.png after the indicator. The indicator changes 1.5 seconds after its caption enters view.
+
 # 2026-07-10 Watch deployment verification
 
 ## 2026-10-08 Wafer Crusher
