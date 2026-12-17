@@ -24,6 +24,8 @@ import './styles.css';
 import './wasteflow/wasteflow.css';
 import './mobile-spec.css';
 import './mobile.css';
+import { CabinetStory } from './CabinetStory.jsx';
+import './cabinet-story.css';
 import { WasteFlowCaseStudy } from './wasteflow/WasteFlowBoard.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -1082,6 +1084,20 @@ const projects = [
     },
   },
   {
+    id: 'horizontal-precision-storage',
+    category: 'production',
+    title: { en: 'Horizontal High-Precision Cabinet', zh: '卧式高精度柜' },
+    type: { en: 'Industrial Equipment / Waste Weighing', zh: '工业设备 / 固废称重' },
+    image: '/portfolio/horizontal-precision-storage/perspective.png',
+    imageFit: 'contain',
+    detailVideo: '/portfolio/horizontal-precision-storage/demo.mp4',
+    detailVideoPoster: '/portfolio/horizontal-precision-storage/studio.png',
+    summary: {
+      en: 'The cabinet collects and weighs solid waste. Material goes in through the top. An angled front panel lets operators tap their card and read the weight from the same position.',
+      zh: '这款卧式柜用于固废投放与称重。投料口设在顶部，刷卡区和显示屏集中在前侧的斜面上，便于操作员站在柜前刷卡、读数。',
+    },
+  },
+  {
     id: 'ufei-precision-cabinet',
     category: 'production',
     title: { en: 'Miro AI Rehearsal System', zh: 'Miro AI 演练系统' },
@@ -1348,7 +1364,7 @@ const workMenuCategories = [
   {
     id: 'b2b-products',
     title: 'B2B Products',
-    projectIds: ['smart-waste', 'wafer-crusher', 'ufei-precision-cabinet', 'miro-hardware'],
+    projectIds: ['smart-waste', 'wafer-crusher', 'horizontal-precision-storage', 'ufei-precision-cabinet', 'miro-hardware'],
   },
   {
     id: 'c2c-products',
@@ -1419,6 +1435,7 @@ const projectKinds = {
   'cat-turntable': 'product',
   'smart-waste': 'product',
   'wafer-crusher': 'product',
+  'horizontal-precision-storage': 'product',
   'ufei-precision-cabinet': 'digital',
   'cmf-electronics': 'cmf',
   cbs5502: 'research',
@@ -2247,7 +2264,7 @@ const achievementCards = [
   },
 ];
 
-const productShowcaseIds = ['wafer-crusher', 'smart-waste', 'cross-ripple', 'xiaomi-cmf', 'cat-turntable', 'xiaomi-airdots-youth', 'heart-bracelet'];
+const productShowcaseIds = ['wafer-crusher', 'smart-waste', 'horizontal-precision-storage', 'cross-ripple', 'xiaomi-cmf', 'cat-turntable', 'xiaomi-airdots-youth', 'heart-bracelet'];
 const digitalCaseIds = ['sport', 'miro', 'palifood', 'momenta'];
 const daimaWorkPanels = [
   {
@@ -2900,7 +2917,10 @@ function ModuleIntro({ content, lang, className = '', variant = 'light' }) {
 
 function App() {
   const appRef = useRef(null);
-  const [lang, setLang] = useState('en');
+  const [lang, setLang] = useState(() => {
+    const query = new URLSearchParams(window.location.search);
+    return query.get('project') === 'horizontal-precision-storage' && query.get('lang') === 'zh' ? 'zh' : 'en';
+  });
   const [selectedId, setSelectedId] = useState(getProjectIdFromLocation);
   const [pendingScrollTarget, setPendingScrollTarget] = useState(null);
   const [workMenuOpen, setWorkMenuOpen] = useState(() => {
@@ -3041,7 +3061,11 @@ function App() {
         onClose={() => setWorkMenuOpen(false)}
         onOpenProject={openProject}
       />
-      {selected ? (
+      {selected?.id === 'horizontal-precision-storage' ? (
+        <CabinetStory project={selected} lang={lang} onBack={closeProject} backLabel={copy[lang].back}>
+          <DetailShowcaseFooter lang={lang} onOpenProject={openProject} motionEnabled={!motion.reduced} />
+        </CabinetStory>
+      ) : selected ? (
         <ProjectDetail lang={lang} project={selected} onBack={closeProject} onOpenProject={openProject} motionEnabled={!motion.reduced} />
       ) : (
         <>
@@ -5918,6 +5942,7 @@ const agentProjectAliases = {
   'xiaomi-cmf': ['小米', 'cmf', '骨传导', '耳机', '量产'],
   'cat-turntable': ['猫玩具', '复合转盘', '宠物', 'cat toy'],
   'smart-waste': ['便携式业务手提箱', 'portable business case', '便携', '业务', 'portable'],
+  'horizontal-precision-storage': ['卧式高精度柜', '卧式柜', '固废称重', 'horizontal high-precision cabinet'],
   'ufei-precision-cabinet': ['立式高精度柜', '高精度柜', '精密暂存', '材料暂存', 'UFEI', '优废', '优费', 'precision cabinet'],
   'cmf-electronics': ['电子产品', 'cmf', '材料档案', '色板'],
   cbs5502: ['cbs5502', '耳机', '量产', '骨传导'],
