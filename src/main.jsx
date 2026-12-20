@@ -3122,7 +3122,7 @@ function App() {
         <ProjectDetail lang={lang} project={selected} onBack={closeProject} onOpenProject={openProject} motionEnabled={!motion.reduced} />
       ) : (
         <>
-          <Hero lang={lang} desktop={!motion.mobile && motion.finePointer} />
+          <Hero lang={lang} />
           <AboutIntro lang={lang} />
           <AchievementCards lang={lang} />
           <ModuleIntro content={moduleIntros.aiProducts} lang={lang} className="module-intro-daima" variant="dark" />
@@ -3361,7 +3361,19 @@ function Header({ lang, setLang, onNavigate }) {
   );
 }
 
-function Hero({ lang, desktop }) {
+const portraitHeroQuery = '(max-width: 820px) and (orientation: portrait), (pointer: coarse) and (orientation: portrait)';
+
+function Hero({ lang }) {
+  const [portrait, setPortrait] = useState(() => window.matchMedia(portraitHeroQuery).matches);
+
+  useEffect(() => {
+    const query = window.matchMedia(portraitHeroQuery);
+    const sync = () => setPortrait(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+
   const heroTitle = copy[lang].heroTitle;
   return (
     <section id="top" className="hero-section air-hero">
@@ -3380,7 +3392,7 @@ function Hero({ lang, desktop }) {
           </div>
           <video
             className="air-hero-video"
-            src={desktop ? '/hero-yang-diagonal-83bbdad1.mp4' : '/hero-yang-helix-loop.mp4'}
+            src={portrait ? '/phone-diagonal.mp4' : '/hero-yang-diagonal-83bbdad1.mp4'}
             autoPlay
             muted
             loop
