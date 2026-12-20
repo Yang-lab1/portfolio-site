@@ -3122,7 +3122,7 @@ function App() {
         <ProjectDetail lang={lang} project={selected} onBack={closeProject} onOpenProject={openProject} motionEnabled={!motion.reduced} />
       ) : (
         <>
-          <Hero lang={lang} />
+          <Hero lang={lang} desktop={!motion.mobile && motion.finePointer} />
           <AboutIntro lang={lang} />
           <AchievementCards lang={lang} />
           <ModuleIntro content={moduleIntros.aiProducts} lang={lang} className="module-intro-daima" variant="dark" />
@@ -3361,7 +3361,7 @@ function Header({ lang, setLang, onNavigate }) {
   );
 }
 
-function Hero({ lang }) {
+function Hero({ lang, desktop }) {
   const heroTitle = copy[lang].heroTitle;
   return (
     <section id="top" className="hero-section air-hero">
@@ -3380,7 +3380,7 @@ function Hero({ lang }) {
           </div>
           <video
             className="air-hero-video"
-            src="/hero-yang-helix-loop.mp4"
+            src={desktop ? '/hero-yang-diagonal-83bbdad1.mp4' : '/hero-yang-helix-loop.mp4'}
             autoPlay
             muted
             loop

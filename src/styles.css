@@ -4161,6 +4161,10 @@ img {
   opacity: 0.98;
 }
 
+@media (min-width: 821px) and (pointer: fine) {
+  #top .air-hero-video { visibility: visible; }
+}
+
 .air-hero-copy {
   position: absolute;
   opacity: 0;
