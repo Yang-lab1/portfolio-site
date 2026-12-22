@@ -91,6 +91,7 @@ function illuminate(row,d){
  row.style.setProperty('--size',(1-.04*u-.025*far).toFixed(3))
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const momentaMobile=matchMedia('(max-width: 820px), (pointer: coarse) and (max-height: 540px)')
 let active=Math.max(0,Math.min(projects.length-1,parseInt(params.get('item'))||0))
 function stackView(){
  const isolated=true
@@ -98,6 +99,7 @@ function stackView(){
  host.classList.toggle('isolated',isolated)
  scene.innerHTML='<div class="rows rail">'+projects.map((p,i)=>'<button class="row" data-i="'+i+'"><span class="num">0'+(i+1)+'</span><span class="name"></span></button>').join('')+'</div><div class="stack">'+projects.map((p,i)=>'<button class="card" data-i="'+i+'" style="--i:'+i+';--pos:'+p[2]+'">'+(isolated?art(i):'<img src="/portfolio/'+p[3]+'" alt="" draggable="false">')+'</button>').join('')+'</div>'
  const track=scene.querySelector('.stack'),cards=[...track.querySelectorAll('.card')],rail=[...scene.querySelectorAll('.row')]
+ let singlePhone=momentaMobile.matches
  const stage=document.createElement('div')
  stage.className='viewport'
  stage.append(...cards)
@@ -162,6 +164,10 @@ function stackView(){
  }
  function size(){
   if(track.clientHeight<1)return
+  if(ai && singlePhone!==momentaMobile.matches){
+   singlePhone=momentaMobile.matches
+   cards[2].innerHTML=deviceArt(2)
+  }
   unit=Math.round(track.clientHeight*.78)
   stops.forEach((s,i)=>s.style.top=i*unit+'px')
   track.style.setProperty('--extent',((cards.length-1)*unit)+'px')
@@ -262,9 +268,10 @@ function deviceArt(i){
  if(i===1)return wrap('0 0 2655 3040',83,83,
   phone(0,0,1,'natural',base+'p2-left-top-nexus.webp')+
   phone(1440,555,.90,'black',base+'p2-right-top-archive.webp'))
- return wrap('0 0 2655 3040',83,83,
-  phone(0,545,.90,'black',src,[677,104])+
-  phone(1300,0,1,'natural',src,[298,105]))
+ const player=x=>phone(x,0,1,'natural',src,[298,105])
+ if(momentaMobile.matches)return wrap('0 0 1350 2760',82,89,player(0))
+ return wrap('0 0 2910 2760',82,77,
+  phone(0,0,1,'black',src,[677,104])+player(1560))
 }
 
 
