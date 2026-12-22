@@ -353,7 +353,7 @@ img {
 
 .work-mega-menu__grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: clamp(18px, 2.3vw, 44px);
   align-items: start;
   width: 100%;
@@ -5169,18 +5169,18 @@ body.is-palifood-showcase-active .language-toggle {
 .air-footer small {
   position: absolute;
   top: 52%;
-  left: 27%;
+  left: 20%;
   transform: translate(-50%, -50%);
   z-index: 1;
   color: rgba(255, 255, 255, 0.72);
-  font-size: 0.82rem;
+  font-size: min(0.82rem, 1.21vw);
   font-weight: 650;
 }
 
-.air-footer small:last-child {
+.air-footer small:last-of-type {
   position: absolute;
   top: 52%;
-  right: 27%;
+  right: 20%;
   left: auto;
   bottom: auto;
   transform: translate(50%, -50%);
@@ -5202,6 +5202,25 @@ body.is-palifood-showcase-active .language-toggle {
 .air-footer-icp:hover,
 .air-footer-icp:focus-visible {
   color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 900px) {
+  .air-footer small,
+  .air-footer small:last-of-type {
+    top: auto;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.72rem;
+  }
+
+  .air-footer small {
+    bottom: 84px;
+  }
+
+  .air-footer small:last-of-type {
+    bottom: 58px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -5455,23 +5474,6 @@ body.is-palifood-showcase-active .language-toggle {
 
   .air-footer-letters span:nth-child(4) {
     right: 10px;
-  }
-
-  .air-footer small,
-  .air-footer small:last-child {
-    top: auto;
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.72rem;
-  }
-
-  .air-footer small {
-    bottom: 84px;
-  }
-
-  .air-footer small:last-child {
-    bottom: 58px;
   }
 
   .air-footer-icp {

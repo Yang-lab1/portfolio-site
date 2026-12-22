@@ -1,0 +1,62 @@
+/* Keep original picture proportions and the existing menu accessible on short screens. */
+.work-mega-menu__panel { max-height:100svh; overflow-y:auto; overscroll-behavior:contain; }
+:is(.detail-media-project-juice,.detail-media-project-bowl,.detail-media-project-training-cup,.detail-media-project-fission-ball,.detail-media-project-teether,.detail-media-project-pacifier-clip,.detail-media-project-suction-utensils,.detail-media-project-plate,.detail-media-project-bib,.detail-media-project-styling-iron,.detail-media-project-interactive-speaker,.detail-media-project-dipping-spoon,.detail-media-project-crocodile,.detail-media-project-slide-scratcher,.detail-media-project-cheese-scratcher,.detail-media-project-illustrations) .detail-media-product-wide-frame {height:auto;aspect-ratio:auto;}
+:is(.detail-media-project-juice,.detail-media-project-bowl,.detail-media-project-training-cup,.detail-media-project-fission-ball,.detail-media-project-teether,.detail-media-project-pacifier-clip,.detail-media-project-suction-utensils,.detail-media-project-plate,.detail-media-project-bib,.detail-media-project-styling-iron,.detail-media-project-interactive-speaker,.detail-media-project-dipping-spoon,.detail-media-project-crocodile,.detail-media-project-slide-scratcher,.detail-media-project-cheese-scratcher,.detail-media-project-illustrations) .detail-media-product-wide-frame img {height:auto;width:100%;object-fit:contain;max-height:90svh;}
+
+/* Cabinet and family gallery exports vary from 4:3 to wide artwork. Keep every original edge. */
+main.detail-page .detail-media-grid:is(
+  .detail-media-project-horizontal-cabinet,
+  .detail-media-project-juice,
+  .detail-media-project-bowl,
+  .detail-media-project-training-cup,
+  .detail-media-project-fission-ball,
+  .detail-media-project-teether,
+  .detail-media-project-pacifier-clip,
+  .detail-media-project-suction-utensils,
+  .detail-media-project-plate,
+  .detail-media-project-bib,
+  .detail-media-project-dipping-spoon,
+  .detail-media-project-crocodile,
+  .detail-media-project-slide-scratcher,
+  .detail-media-project-cheese-scratcher
+) figure.detail-media-product-wide-frame {
+  aspect-ratio: auto;
+  height: auto;
+  min-height: 0;
+}
+main.detail-page .detail-media-grid:is(
+  .detail-media-project-horizontal-cabinet,
+  .detail-media-project-juice,
+  .detail-media-project-bowl,
+  .detail-media-project-training-cup,
+  .detail-media-project-fission-ball,
+  .detail-media-project-teether,
+  .detail-media-project-pacifier-clip,
+  .detail-media-project-suction-utensils,
+  .detail-media-project-plate,
+  .detail-media-project-bib,
+  .detail-media-project-dipping-spoon,
+  .detail-media-project-crocodile,
+  .detail-media-project-slide-scratcher,
+  .detail-media-project-cheese-scratcher
+) figure.detail-media-product-wide-frame img {
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+}
+
+/* Transparent cabinet renders retain their original studio shadows against white. */
+main.detail-page .detail-media-grid:is(
+  .detail-media-project-horizontal-cabinet
+) figure.detail-media-product-wide-frame {
+  background: white;
+  padding-block: clamp(12px, 3vw, 54px);
+}
+
+
+@media (max-width:700px) {
+ .air-footer small:first-of-type {bottom:84px}
+ .air-footer small:last-of-type {bottom:58px}
+ .work-mega-menu.is-open .work-mega-menu__panel {min-height:100svh;background:var(--menu-bg,#101010)}
+ .work-mega-menu--light.is-open .work-mega-menu__panel {background:#fff}
+}

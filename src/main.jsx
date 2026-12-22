@@ -1,3 +1,4 @@
+import { collection } from './collection.js';
 import { CaseExperience } from './CaseExperience.jsx';
 import { BonePanel } from './BonePanel.jsx';
 import {CmfStudy, airDotsCover, study} from './AirDotsStudy.jsx';
@@ -26,6 +27,7 @@ import './mobile-spec.css';
 import './mobile.css';
 import { CabinetStory } from './CabinetStory.jsx';
 import './cabinet-story.css';
+import './collection.css';
 import { WasteFlowCaseStudy } from './wasteflow/WasteFlowBoard.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -133,30 +135,6 @@ const copy = {
 };
 
 const moduleIntros = {
-  aiProducts: {
-    zh: [
-      '我把 AI 当成一种新的产品材料。',
-      '这些项目把模型、数据、交互和真实任务，',
-      '组织成可以被使用、体验和复盘的数字系统。',
-    ],
-    en: [
-      'I treat AI as a new product material.',
-      'These projects connect models, data, and interaction',
-      'into digital systems that can be used, experienced, and reviewed.',
-    ],
-  },
-  physicalProducts: {
-    zh: [
-      '手提箱如何开合，',
-      '手表的墨蓝色在金属表壳上呈现什么效果？',
-      '我通过结构样机和颜色样品做这些决定，再把设计推进到量产。',
-    ],
-    en: [
-      'How should a case open and close?',
-      'How does ink blue look on a metal watch case?',
-      'I use prototypes and colour samples to make those decisions and carry the designs into production.',
-    ],
-  },
   projectArchive: {
     zh: [
       '这里是更完整的项目索引。',
@@ -1315,6 +1293,7 @@ const projects = [
       zh: ['识别流程', '反馈模型', '移动端验证', '原型归档'],
     },
   },
+  ...collection,
 ];
 
 const projectShortCopy = {
@@ -1404,44 +1383,121 @@ const projectShortCopy = {
 
 const workMenuCategories = [
   {
-    id: 'ai-products',
-    title: 'AI Agent / AI Products',
-    projectIds: ['miro', 'palifood', 'sport', 'momenta'],
+    "id": "industrial",
+    "title": {
+      "zh": "B 端设备",
+      "en": "B2B Equipment"
+    },
+    "projectIds": [
+      "wafer-crusher",
+      "smart-waste",
+      "horizontal-precision-storage",
+      "vertical-precision-storage",
+      "horizontal-cabinet"
+    ]
   },
   {
-    id: 'b2b-scenarios',
-    title: 'B2B Scenarios',
-    projectIds: ['miro-governance', 'food-health-model', 'tcm-systems', 'cbs5502'],
+    "id": "cmf",
+    "title": {
+      "zh": "消费电子 CMF",
+      "en": "Consumer Electronics CMF"
+    },
+    "projectIds": [
+      "xiaomi-cmf",
+      "xiaomi-airdots-youth",
+      "heart-bracelet",
+      "cmf-electronics"
+    ]
   },
   {
-    id: 'b2b-products',
-    title: 'B2B Products',
-    projectIds: ['smart-waste', 'wafer-crusher', 'horizontal-precision-storage', 'vertical-precision-storage', 'ufei-precision-cabinet', 'miro-hardware'],
+    "id": "ai-products",
+    "title": {
+      "zh": "AI 产品",
+      "en": "AI Products"
+    },
+    "projectIds": [
+      "miro",
+      "palifood",
+      "momenta",
+      "sport",
+      "offer-quest"
+    ]
   },
   {
-    id: 'c2c-products',
-    title: 'C2C Products',
-    projectIds: ['offer-quest', 'tcm-kg', 'cbs5502'],
+    "id": "children-pets",
+    "title": {
+      "zh": "儿童与宠物",
+      "en": "Kids & Pets"
+    },
+    "projectIds": [
+      "cat-turntable",
+      "juice",
+      "bowl",
+      "plate",
+      "crocodile",
+      "slide-scratcher",
+      "fission-ball",
+      "teether",
+      "pacifier-clip"
+    ]
   },
   {
-    id: 'electronics',
-    title: { en: 'Consumer Electronics', zh: '电子产品' },
-    projectIds: ['xiaomi-cmf', 'xiaomi-airdots-youth', 'heart-bracelet'],
+    "id": "feeding",
+    "title": {
+      "zh": "餐具与生活用品",
+      "en": "Everyday Products"
+    },
+    "projectIds": [
+      "training-cup",
+      "dipping-spoon",
+      "suction-utensils",
+      "bib",
+      "styling-iron"
+    ]
   },
   {
-    id: 'product-design',
-    title: { en: 'Product Design', zh: '产品设计' },
-    projectIds: ['cat-turntable', 'cup-cup'],
+    "id": "research",
+    "title": {
+      "zh": "研究与系统",
+      "en": "Research"
+    },
+    "projectIds": [
+      "food-health-model",
+      "tcm-kg",
+      "cbs5502"
+    ]
   },
   {
-    id: 'concept-products',
-    title: 'Concept Products',
-    projectIds: ['momenta-touch', 'cross-ripple', 'opera-ruler', 'capstone-device'],
+    "id": "graphics",
+    "title": {
+      "zh": "视觉设计",
+      "en": "Visual Design"
+    },
+    "projectIds": [
+      "illustrations"
+    ]
   },
+  {
+    "id": "concept-products",
+    "title": {
+      "zh": "概念产品",
+      "en": "Concept Products"
+    },
+    "projectIds": [
+      "momenta-touch",
+      "miro-hardware",
+      "cross-ripple",
+      "cup-cup",
+      "interactive-speaker",
+      "opera-ruler",
+      "cheese-scratcher"
+    ]
+  }
 ];
 
 const workMenuProjectLabels = {
-  miro: 'Miro',
+  'vertical-precision-storage': { en: 'Vertical High-Precision Cabinet', zh: '立式高精度柜' },
+  miro: { en: 'Miro Rehearsal System', zh: 'Miro 演练系统' },
   palifood: 'Pai Li Shi',
   sport: 'WasteFlow',
   momenta: 'Momenta AI Music',
@@ -1449,26 +1505,27 @@ const workMenuProjectLabels = {
   'food-health-model': 'Food Health Model',
   'tcm-systems': 'Formula Network',
 
-  'smart-waste': 'Portable Business Case',
-  'wafer-crusher': 'Wafer Crusher',
+  'smart-waste': { en: 'Portable Business Case', zh: '便携式业务手提箱' },
+  'wafer-crusher': { en: 'Wafer Crusher', zh: '晶圆破碎机' },
   'ufei-precision-cabinet': 'Miro AI',
-  'miro-hardware': 'Miro Hardware',
+  'miro-hardware': { en: 'Miro Hardware', zh: 'Miro 硬件设备' },
   'offer-quest': 'Offer Quest',
 
-  'tcm-kg': 'TCM Knowledge Graph',
+  'tcm-kg': { en: 'TCM Knowledge Graph', zh: '中医药知识图谱' },
   cbs5502: 'Feel NLP',
   'xiaomi-cmf': { en: 'Bone-conduction Earphones', zh: '骨传导耳机' },
   'xiaomi-airdots-youth': { en: 'AirDots Youth Edition', zh: 'AirDots 青春版' },
   'heart-bracelet': { en: 'Xiaomi Smartwatch', zh: '小米手表' },
-  'cat-turntable': 'CatToy',
-  'cup-cup': "Cup's Cup",
+  'cat-turntable': { zh: '复合转盘猫玩具', en: 'Cat Turntable' },
+  'cup-cup': { en: 'Drinking Aid', zh: '杯中杯饮水辅具' },
   'momenta-touch': 'Momenta Touch',
-  'cross-ripple': 'Cross-ripple',
-  'opera-ruler': 'Huaxi Cloud Board',
-  'capstone-device': 'Capstone Device',
+  'cross-ripple': { en: 'Cross-ripple', zh: '智能水疗穿戴辅具' },
+  'opera-ruler': { en: 'Huaxi Cloud Board', zh: '川剧·画戏云形板' },
+  'capstone-device': { en: 'Capstone Device', zh: 'Capstone 设备概念' },
 };
 
 const projectKinds = {
+  ...Object.fromEntries(collection.map(p => [p.id, 'product'])),
   miro: 'digital',
   palifood: 'digital',
 
@@ -2294,10 +2351,80 @@ const pinnedStories = [
   },
 ];
 
+const productShowcaseIds = ['wafer-crusher', 'smart-waste', 'horizontal-precision-storage', 'vertical-precision-storage', 'cross-ripple', 'xiaomi-cmf', 'cat-turntable', 'xiaomi-airdots-youth', 'heart-bracelet'];
+const digitalCaseIds = ['sport', 'miro', 'palifood', 'momenta'];
+const daimaWorkPanels = [
+  {
+    "id": "daima-industrial",
+    "projectId": "wafer-crusher",
+    "title": {
+      "zh": "B 端设备",
+      "en": "B2B Equipment"
+    },
+    "category": {
+      "zh": "晶圆破碎机 / 业务手提箱 / 卧式与立式高精度柜",
+      "en": "Wafer Crusher / Business Case / Precision Cabinets"
+    },
+    "image": "/portfolio/daima-work-cover-04.png"
+  },
+  {
+    "id": "daima-cmf",
+    "projectId": "xiaomi-cmf",
+    "title": {
+      "zh": "消费电子 CMF",
+      "en": "Consumer Electronics CMF"
+    },
+    "category": {
+      "zh": "耳机 / 手表",
+      "en": "Headphones / Smartwatches"
+    },
+    "image": "/portfolio/daima-work-cover-01.png"
+  },
+  {
+    "id": "daima-digital",
+    "projectId": "miro",
+    "title": {
+      "zh": "AI 产品",
+      "en": "AI Products"
+    },
+    "category": {
+      "zh": "演练系统 / 移动应用 / 设计工具",
+      "en": "Rehearsal systems / Mobile apps / Design tools"
+    },
+    "image": "/portfolio/daima-work-cover-02.png"
+  },
+  {
+    "id": "daima-family",
+    "projectId": "cat-turntable",
+    "title": {
+      "zh": "儿童与宠物",
+      "en": "Kids & Pets"
+    },
+    "category": {
+      "zh": "儿童餐具 / 宠物玩具",
+      "en": "Tableware / Pet toys"
+    },
+    "image": "/portfolio/family-gold-cover.png"
+  },
+  {
+    "id": "daima-concept",
+    "projectId": "momenta-touch",
+    "title": {
+      "zh": "概念产品",
+      "en": "Concept Products"
+    },
+    "category": {
+      "zh": "智能硬件 / 穿戴辅具 / 饮水辅助",
+      "en": "Smart hardware / Wearable aids / Drinking aids"
+    },
+    "image": "/portfolio/momenta-green-cover.png"
+  }
+];
+
 const achievementCards = [
   {
     value: '151',
-    label: { en: 'Works to date', zh: '历年累积作品' },
+    label: { en: 'Works to date', zh: '历年作品' },
     note: { en: 'Across products, interfaces, and systems', zh: '涵盖产品、界面与系统设计' },
   },
   {
@@ -2311,42 +2438,9 @@ const achievementCards = [
     note: { en: 'Design awards, scholarships, and student honors', zh: '设计奖项、奖学金与荣誉称号' },
   },
   {
-    value: '4',
-    label: { en: 'Directions', zh: '能力方向' },
-    note: { en: 'AI, web, industrial design, and CMF', zh: 'AI、Web、工业设计与 CMF' },
-  },
-];
-
-const productShowcaseIds = ['wafer-crusher', 'smart-waste', 'horizontal-precision-storage', 'vertical-precision-storage', 'cross-ripple', 'xiaomi-cmf', 'cat-turntable', 'xiaomi-airdots-youth', 'heart-bracelet'];
-const digitalCaseIds = ['sport', 'miro', 'palifood', 'momenta'];
-const daimaWorkPanels = [
-  {
-    id: 'daima-sport',
-    projectId: 'sport',
-    title: { en: 'WasteFlow Reuse Agent', zh: 'WasteFlow 设计复用智能体' },
-    category: { en: 'AI Agent / Design Reuse', zh: 'AI 智能体 / 设计复用' },
-    image: '/portfolio/daima-work-cover-04.png',
-  },
-  {
-    id: 'daima-miro',
-    projectId: 'miro',
-    title: { en: 'Miro AI Rehearsal System', zh: 'Miro AI 演练系统' },
-    category: { en: 'AI Product / Web System', zh: 'AI 产品 / Web 系统' },
-    image: '/portfolio/daima-work-cover-01.png',
-  },
-  {
-    id: 'daima-palifood',
-    projectId: 'palifood',
-    title: { en: 'Pai Li Shi', zh: '拍立食' },
-    category: { en: 'Food AI / Mobile H5', zh: '食物 AI / 移动 H5' },
-    image: '/portfolio/daima-work-cover-02.png',
-  },
-  {
-    id: 'daima-momenta',
-    projectId: 'momenta',
-    title: { en: 'Momenta AI Music Interaction', zh: 'Momenta AI \u97f3\u4e50\u4ea4\u4e92' },
-    category: { en: 'AI Music / iOS Interaction', zh: 'AI \u97f3\u4e50 / iOS \u4ea4\u4e92' },
-    image: '/portfolio/momenta-green-cover.png',
+    value: String(daimaWorkPanels.length),
+    label: { en: 'Categories', zh: '作品分类' },
+    note: { en: 'B2B, CMF, AI, Kids & Pets, Concepts', zh: 'B 端设备、消费电子 CMF、AI 产品、儿童与宠物、概念产品' },
   },
 ];
 
@@ -2670,6 +2764,7 @@ function useHomepageMotion(rootRef, { enabled, reduced, magneticEnabled }) {
         .to('.air-hero-copy', { autoAlpha: 1, y: 0, duration: 0.82, ease: 'power2.out' }, 2.92)
         .to('.achievement-card', { y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.06 }, 3.2);
 
+      if (reduced) intro.progress(1);
       if (!reduced) {
         const heroLetters = gsap.utils.toArray('.air-letter');
         const readBaseLetterRects = () => {
@@ -2972,7 +3067,7 @@ function App() {
   const appRef = useRef(null);
   const [lang, setLang] = useState(() => {
     const query = new URLSearchParams(window.location.search);
-    return ['horizontal-precision-storage', 'vertical-precision-storage'].includes(query.get('project')) && query.get('lang') === 'zh' ? 'zh' : 'en';
+    return query.get('lang') === 'zh' ? 'zh' : 'en';
   });
   const [selectedId, setSelectedId] = useState(getProjectIdFromLocation);
   const [pendingScrollTarget, setPendingScrollTarget] = useState(null);
@@ -3125,9 +3220,7 @@ function App() {
           <Hero lang={lang} />
           <AboutIntro lang={lang} />
           <AchievementCards lang={lang} />
-          <ModuleIntro content={moduleIntros.aiProducts} lang={lang} className="module-intro-daima" variant="dark" />
           <DaimaWorksShowcase lang={lang} onOpenProject={openProject} motionEnabled={!motion.reduced} />
-          <ModuleIntro content={moduleIntros.physicalProducts} lang={lang} className="module-intro-product-orbit" />
           <ProductShowcase3D lang={lang} onOpenProject={openProject} />
           <ModuleIntro content={moduleIntros.projectArchive} lang={lang} className="module-intro-archive" />
           <WorkSection lang={lang} onOpenProject={openProject} motionEnabled={!motion.reduced} />
@@ -4028,7 +4121,8 @@ function rotateShowcaseProjects(projectList, offset) {
 }
 
 function buildShowcaseRows() {
-  const showcaseProjects = getUniqueShowcaseProjects(projects.filter((project) => project.image && !project.hiddenFromArchive));
+  const catalog = new Set(workMenuCategories.flatMap(group => group.projectIds));
+  const showcaseProjects = projects.filter(project => project.image && catalog.has(project.id));
   const rowCount = 3;
   const rowOffset = Math.max(1, Math.floor(showcaseProjects.length / rowCount));
   return Array.from({ length: rowCount }, (_, index) => (
