@@ -239,7 +239,37 @@ function stackView(){
 }
 
 return stackView()
+function deviceArt(i){
+ const image=(src,x,y,w,h,aspect="xMidYMid meet")=>'<image href="'+src+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="'+aspect+'"/>'
+ const wrap=(box,w,h,content)=>'<div class="art official" style="--w:'+w+'%;--h:'+h+'%" data-i="'+i+'" aria-hidden="true"><svg viewBox="'+box+'">'+content+'</svg></div>'
+ const screen=(x,y,w,h,r,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+color+'"/>'
+ if(i===0){
+  return wrap('0 218 4260 2622',94,85,
+    screen(389,288,3486,2268,32,'#040409')+image('/portfolio/miro-device-ui.png',402,376,3456,2160)+image('/frame/laptop.png',0,0,4260,2840))
+ }
+ if(i===3){
+  return wrap('0 0 5400 4160',87,79,screen(121,120,5158,2922,14,'#211e1b')+
+   image('/frame/wasteflow.png',139,139,5122,2882)+image('/frame/display.png',0,0,5400,4160))
+ }
+ function phone(x,y,scale,model,src,area){
+  const id='screen-'+i+'-'+x
+  const clip='<clipPath id="'+id+'">'+screen(68,66,1214,2629,196,'black')+'</clipPath>'
+  const ui=area?'<g transform="translate(70,68) scale(4.526) translate(-'+area[0]+',-'+area[1]+')">'+image(src,0,0,1915,821)+'</g>':image(src,68,66,1214,2629,'xMidYMid slice')
+  return '<g transform="translate('+x+','+y+') scale('+scale+')">'+clip+'<g clip-path="url(#'+id+')">'+screen(66,65,1218,2632,192,'#080808')+ui+'</g>'+image('/frame/'+model+'.png',0,0,1350,2760)+'</g>'
+ }
+ const src='/portfolio/momenta-software/momenta-software-08.webp'
+ const base='/portfolio/palifood-showcase/'
+ if(i===1)return wrap('0 0 2655 3040',83,83,
+  phone(0,0,1,'natural',base+'p2-left-top-nexus.webp')+
+  phone(1440,555,.90,'black',base+'p2-right-top-archive.webp'))
+ return wrap('0 0 2655 3040',83,83,
+  phone(0,545,.90,'black',src,[677,104])+
+  phone(1300,0,1,'natural',src,[298,105]))
+}
+
+
 function art(i){
+ if(ai)return deviceArt(i)
  const [src,box,w,h,path]=shapes[i]
  const [width,height]=sizeMap[i]
  const id='cut'+group+'-'+i

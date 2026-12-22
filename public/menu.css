@@ -227,3 +227,7 @@ main:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gr
  :host(.selected03) .stack .card .art[data-i]{width:min(96%,calc(var(--w) * 1.25))!important;height:min(82%,calc(var(--h) * 1.05))!important}
  :host(.selected03) .rail .row .name{font-size:clamp(11px,3.4vw,18px)}
 }
+
+:host(.ai) .stack .card .official.art::before, :host(.ai) .stack .card .official.art::after{content:none!important; display:none!important}
+:host(.ai) .stack .card .official.art svg{filter:none!important}
+:host(.ai) .stack .card .official.art {background:none!important}
