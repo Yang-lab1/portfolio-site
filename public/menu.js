@@ -18,8 +18,8 @@ get('close').onclick=closeView
 function detail(i){
  if(sheet.open||i<0)return
  const p=projects[i];focused=root.activeElement
- const f=document.createElement('iframe');f.title=p[1];f.style.opacity='0'
- document.body.classList.add('in-detail');window.__portfolioLenis?.stop();get('loader').hidden=false;sheet.showModal();get('back').hidden=false;get('loader').textContent=(zh?'正在打开 ':'Opening ')+p[1]
+ const f=document.createElement('iframe');f.title=p[1];f.inert=true;f.style.opacity='0'
+ document.body.classList.add('in-detail');window.__portfolioLenis?.stop();get('loader').hidden=false;get('back').hidden=false;sheet.showModal();get('loader').textContent=(zh?'正在打开 ':'Opening ')+p[1]
  f.onload=()=>{
   if(!f.isConnected)return
   const doc=f.contentDocument
@@ -34,7 +34,7 @@ function detail(i){
    if((doc.documentElement.lang==='zh')!==zh)language.click()
    doc.addEventListener('click',e=>{if(e.target.closest('.back-button')){e.preventDefault();e.stopImmediatePropagation();returnToList()}},true)
    doc.addEventListener('keydown',e=>{if(e.key==='Escape')returnToList()})
-   requestAnimationFrame(()=>{if(f.isConnected){f.style.opacity='1';get('loader').hidden=true;get('back').hidden=true;f.focus()}})
+   requestAnimationFrame(()=>{if(f.isConnected){f.inert=false;f.style.opacity='1';get('loader').hidden=true;get('back').hidden=true;f.focus()}})
   }
   connect()
  }
@@ -91,7 +91,7 @@ function illuminate(row,d){
  row.style.setProperty('--size',(1-.04*u-.025*far).toFixed(3))
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const momentaMobile=matchMedia('(max-width: 820px), (pointer: coarse) and (max-height: 540px)')
+const compactPhones=matchMedia('(max-width: 820px), (pointer: coarse) and (max-height: 540px)')
 let active=Math.max(0,Math.min(projects.length-1,parseInt(params.get('item'))||0))
 function stackView(){
  const isolated=true
@@ -99,7 +99,7 @@ function stackView(){
  host.classList.toggle('isolated',isolated)
  scene.innerHTML='<div class="rows rail">'+projects.map((p,i)=>'<button class="row" data-i="'+i+'"><span class="num">0'+(i+1)+'</span><span class="name"></span></button>').join('')+'</div><div class="stack">'+projects.map((p,i)=>'<button class="card" data-i="'+i+'" style="--i:'+i+';--pos:'+p[2]+'">'+(isolated?art(i):'<img src="/portfolio/'+p[3]+'" alt="" draggable="false">')+'</button>').join('')+'</div>'
  const track=scene.querySelector('.stack'),cards=[...track.querySelectorAll('.card')],rail=[...scene.querySelectorAll('.row')]
- let singlePhone=momentaMobile.matches
+ let singlePhone=compactPhones.matches
  const stage=document.createElement('div')
  stage.className='viewport'
  stage.append(...cards)
@@ -164,8 +164,10 @@ function stackView(){
  }
  function size(){
   if(track.clientHeight<1)return
-  if(ai && singlePhone!==momentaMobile.matches){
-   singlePhone=momentaMobile.matches
+  if(ai && singlePhone!==compactPhones.matches){
+   singlePhone=compactPhones.matches
+   cards[0].innerHTML=deviceArt(0)
+   cards[1].innerHTML=deviceArt(1)
    cards[2].innerHTML=deviceArt(2)
   }
   unit=Math.round(track.clientHeight*.78)
@@ -250,11 +252,17 @@ function deviceArt(i){
  const wrap=(box,w,h,content)=>'<div class="art official" style="--w:'+w+'%;--h:'+h+'%" data-i="'+i+'" aria-hidden="true"><svg viewBox="'+box+'">'+content+'</svg></div>'
  const screen=(x,y,w,h,r,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+color+'"/>'
  if(i===0){
+  if(compactPhones.matches){
+   const glass=screen(64,64,1222,2633,196,'#060610')
+   const review='<clipPath id="miro-review">'+glass+'</clipPath>'+
+    '<g clip-path="url(#miro-review)">'+glass+image('/frame/miro-review-mobile.png',68,206,1214,2632)+'</g>'
+   return wrap('0 0 1350 2760',82,89,review+image('/frame/natural.png',0,0,1350,2760))
+  }
   return wrap('0 218 4260 2622',94,85,
-    screen(389,288,3486,2268,32,'#040409')+image('/portfolio/miro-device-ui.png',402,376,3456,2160)+image('/frame/laptop.png',0,0,4260,2840))
+    screen(389,288,3486,2268,32,'#040409')+image('/frame/miro-review-desktop.png',402,376,3456,2160)+image('/frame/laptop.png',0,0,4260,2840))
  }
  if(i===3){
-  return wrap('0 0 5400 4160',87,79,screen(121,120,5158,2922,14,'#211e1b')+
+  return wrap('0 0 5400 4160',90,82,screen(121,120,5158,2922,14,'#211e1b')+
    image('/frame/wasteflow.png',139,139,5122,2882)+image('/frame/display.png',0,0,5400,4160))
  }
  function phone(x,y,scale,model,src,area){
@@ -263,15 +271,19 @@ function deviceArt(i){
   const ui=area?'<g transform="translate(70,68) scale(4.526) translate(-'+area[0]+',-'+area[1]+')">'+image(src,0,0,1915,821)+'</g>':image(src,68,66,1214,2629,'xMidYMid slice')
   return '<g transform="translate('+x+','+y+') scale('+scale+')">'+clip+'<g clip-path="url(#'+id+')">'+screen(66,65,1218,2632,192,'#080808')+ui+'</g>'+image('/frame/'+model+'.png',0,0,1350,2760)+'</g>'
  }
+ const pair=(left,right)=>compactPhones.matches
+  ? wrap('0 0 1350 2760',82,89,right(0))
+  : wrap('0 0 2910 2760',82,77,left()+right(1560))
+ if(i===1){
+  const base='/portfolio/palifood-showcase/'
+  return pair(
+   ()=>phone(0,0,1,'black',base+'p2-center-fit-onboarding-1.webp'),
+   x=>phone(x,0,1,'natural',base+'p2-left-top-nexus.webp'))
+ }
  const src='/portfolio/momenta-software/momenta-software-08.webp'
- const base='/portfolio/palifood-showcase/'
- if(i===1)return wrap('0 0 2655 3040',83,83,
-  phone(0,0,1,'natural',base+'p2-left-top-nexus.webp')+
-  phone(1440,555,.90,'black',base+'p2-right-top-archive.webp'))
- const player=x=>phone(x,0,1,'natural',src,[298,105])
- if(momentaMobile.matches)return wrap('0 0 1350 2760',82,89,player(0))
- return wrap('0 0 2910 2760',82,77,
-  phone(0,0,1,'black',src,[677,104])+player(1560))
+ return pair(
+  ()=>phone(0,0,1,'black',src,[677,104]),
+  x=>phone(x,0,1,'natural',src,[298,105]))
 }
 
 
