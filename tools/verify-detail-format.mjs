@@ -40,12 +40,10 @@ const visibleProjects = [
     detailTitle: 'Vertical High-Precision Cabinet',
     kind: 'product',
   },
-  { id: 'cmf-electronics', triggerTitle: 'CMF Electronics Archive', detailTitle: 'CMF Electronics Archive', kind: 'cmf' },
   { id: 'cbs5502', triggerTitle: 'Feel Disambiguation NLP', detailTitle: 'Feel Disambiguation NLP', kind: 'research' },
   { id: 'miro-governance', triggerTitle: 'Miro AI Governance Notes', detailTitle: 'Miro AI Governance Notes', kind: 'digital' },
   { id: 'tcm-systems', triggerTitle: 'Classical Formula Network', detailTitle: 'Classical Formula Network', kind: 'research' },
   { id: 'libai-data', triggerTitle: 'Li Bai Data Narrative', detailTitle: 'Li Bai Data Narrative', kind: 'research' },
-  { id: 'food-health-model', triggerTitle: 'Food Health Feedback Model', detailTitle: 'Food Health Feedback Model', kind: 'research' },
 ];
 
 const hiddenPendingProjects = [{ id: 'heart-bracelet', title: 'Heart Disease Bracelet Kit' }];

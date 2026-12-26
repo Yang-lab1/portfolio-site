@@ -2973,10 +2973,6 @@ img {
   padding: 0;
 }
 
-.expansion-card[data-expansion-card="cmf-electronics"] .expansion-card-img {
-  padding: 0;
-}
-
 .expansion-card[data-expansion-fit="contain"] .expansion-card-bg {
   opacity: 0.62;
 }

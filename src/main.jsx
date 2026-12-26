@@ -1165,30 +1165,6 @@ const projects = [
     },
   },
   {
-    id: 'cmf-electronics',
-    category: 'production',
-    title: { en: 'CMF Electronics Archive', zh: '电子产品 CMF 档案' },
-    type: { en: 'CMF / Supplier Documentation', zh: 'CMF / 供应链文档' },
-    year: '2022-2023',
-    image: '/portfolio/cmf-electronics-source-cover.jpg',
-    imageFit: 'contain',
-    wallImage: '/portfolio/capstone-watch-wall-card.png',
-    wallImageFit: 'cover',
-    gallery: ['/portfolio/cmf-electronics-source-cover.jpg', '/portfolio/cmf-earbuds-source.jpg', '/portfolio/cmf-material-source.jpg'],
-    role: {
-      en: 'Color, material, finish, and production communication',
-      zh: '色彩、材料、表面工艺与生产沟通',
-    },
-    summary: {
-      en: 'A supporting archive for electronics CMF decisions, supplier communication, and finish documentation.',
-      zh: '电子产品 CMF 决策、供应链沟通和工艺文档的支持性档案。',
-    },
-    evidence: {
-      en: ['CMF decision making', 'Supplier-facing detail', 'Finish specification', 'Production communication'],
-      zh: ['CMF 决策', '供应链细节', '表面工艺规格', '生产沟通'],
-    },
-  },
-  {
     id: 'cbs5502',
     category: 'research',
     title: { en: 'Feel Disambiguation NLP', zh: 'Feel 词义消歧 NLP' },
@@ -1267,32 +1243,6 @@ const projects = [
     },
   },
 
-  {
-    id: 'food-health-model',
-    category: 'research',
-    title: { en: 'Food Health Feedback Model', zh: '食物健康反馈模型' },
-    type: { en: 'Health Data Model / UX Logic', zh: '健康数据模型 / UX 逻辑' },
-    year: '2026',
-    image: '/portfolio/food-health-feedback-model-board.png',
-    wallImage: '/portfolio/daima-work-cover-02.png',
-    wallGroup: 'palifood',
-    gallery: [
-      '/portfolio/food-health-feedback-model-board.png',
-      '/portfolio/palifood-handheld-fresh.png',
-    ],
-    role: {
-      en: 'Recognition flow, health feedback structure, prototype validation',
-      zh: '识别流程、健康反馈结构、原型验证',
-    },
-    summary: {
-      en: 'The logic layer behind Pai Li Shi: how capture, recognition, feedback, and social expression fit into one mobile loop.',
-      zh: '拍立食背后的逻辑层：拍摄、识别、反馈和社交表达如何形成移动端闭环。',
-    },
-    evidence: {
-      en: ['Recognition flow', 'Feedback model', 'Mobile validation', 'Prototype archive'],
-      zh: ['识别流程', '反馈模型', '移动端验证', '原型归档'],
-    },
-  },
   ...collection,
 ];
 
@@ -1358,10 +1308,6 @@ const projectShortCopy = {
     en: 'AI rehearsal system for cross-cultural communication and review.',
     zh: '面向跨文化沟通的 AI 演练与复盘系统。',
   },
-  'cmf-electronics': {
-    en: 'Electronics CMF archive for material and supplier communication.',
-    zh: '用于材料和供应链沟通的电子产品 CMF 档案。',
-  },
   cbs5502: {
     en: 'NLP pipeline turning raw online text into reviewable evidence.',
     zh: '把在线文本清洗成可复核证据的 NLP 流程。',
@@ -1375,10 +1321,6 @@ const projectShortCopy = {
     zh: '用于探索古籍方药关系的网络系统。',
   },
 
-  'food-health-model': {
-    en: 'Recognition, feedback, and social expression as one mobile loop.',
-    zh: '把识别、反馈和社交表达组织成移动闭环。',
-  },
 };
 
 const workMenuCategories = [
@@ -1405,8 +1347,7 @@ const workMenuCategories = [
     "projectIds": [
       "xiaomi-cmf",
       "xiaomi-airdots-youth",
-      "heart-bracelet",
-      "cmf-electronics"
+      "heart-bracelet"
     ]
   },
   {
@@ -1462,7 +1403,6 @@ const workMenuCategories = [
       "en": "Research"
     },
     "projectIds": [
-      "food-health-model",
       "tcm-kg",
       "cbs5502"
     ]
@@ -1502,7 +1442,6 @@ const workMenuProjectLabels = {
   sport: 'WasteFlow',
   momenta: 'Momenta AI Music',
   'miro-governance': 'Miro Governance',
-  'food-health-model': 'Food Health Model',
   'tcm-systems': 'Formula Network',
 
   'smart-waste': { en: 'Portable Business Case', zh: '便携式业务手提箱' },
@@ -1547,12 +1486,10 @@ const projectKinds = {
   'horizontal-precision-storage': 'product',
   'vertical-precision-storage': 'product',
   'ufei-precision-cabinet': 'digital',
-  'cmf-electronics': 'cmf',
   cbs5502: 'research',
   'miro-governance': 'research',
   'tcm-systems': 'research',
 
-  'food-health-model': 'research',
 };
 
 const detailMobileSources = {
@@ -1564,9 +1501,6 @@ const detailMobileSources = {
   },
   'tcm-systems': {
     '/portfolio/tcm-full-process-board.png': '/portfolio/tcm-full-process-board-mobile.png',
-  },
-  'food-health-model': {
-    '/portfolio/food-health-feedback-model-board.png': '/portfolio/food-health-feedback-model-board-mobile.png',
   },
   'capstone-device': {
     '/portfolio/capstone-device-views.png': '/portfolio/capstone-device-views-mobile.png',
@@ -2095,45 +2029,6 @@ caseStudyOverrides['cat-turntable'] = {
   ],
 };
 
-caseStudyOverrides['cmf-electronics'] = {
-  label: { en: 'CMF archive case', zh: 'CMF 档案案例' },
-  displayTitle: { en: 'Material decisions made readable', zh: '让材料决策变得可读' },
-  headline: {
-    en: 'The electronics CMF archive shows how color, surface, detail, and supplier-facing documentation support production communication.',
-    zh: '电子产品 CMF 档案展示色彩、表面、细节与供应链文档如何支撑生产沟通。',
-  },
-  sections: [
-    {
-      title: { en: 'Archive Role', zh: '档案角色' },
-      body: {
-        en: 'This page is treated as support evidence for CMF judgment, not as a single hero product case.',
-        zh: '这个页面被当作 CMF 判断的支撑证据，而不是单个主视觉产品案例。',
-      },
-    },
-    {
-      title: { en: 'Surface Reading', zh: '表面阅读' },
-      body: {
-        en: 'The images keep material panels, earbuds, and finish cues legible so viewers can compare decisions.',
-        zh: '图片保留材料板、耳机与工艺线索的可读性，让观者能比较不同决策。',
-      },
-    },
-    {
-      title: { en: 'Supplier Context', zh: '供应链语境' },
-      body: {
-        en: 'The value is in communicating finish, material, and detail constraints clearly enough for production teams.',
-        zh: '价值在于把工艺、材料与细节限制清楚传达给生产协作方。',
-      },
-    },
-    {
-      title: { en: 'Presentation Rule', zh: '呈现规则' },
-      body: {
-        en: 'The site keeps source panels intact and uses light contain layouts when cropping would destroy technical meaning.',
-        zh: '网站保留源版面完整性，在强裁切会破坏技术含义时使用浅底 contain 展示。',
-      },
-    },
-  ],
-};
-
 caseStudyOverrides.cbs5502 = {
   label: { en: 'NLP research case', zh: 'NLP 研究案例' },
   displayTitle: { en: 'Messy language data into reviewable evidence', zh: '把杂乱语料整理成可复核证据' },
@@ -2253,45 +2148,6 @@ caseStudyOverrides['tcm-systems'] = {
 
 
 
-caseStudyOverrides['food-health-model'] = {
-  label: { en: 'Health feedback logic case', zh: '健康反馈逻辑案例' },
-  displayTitle: { en: 'Capture, recognize, decide, repeat', zh: '拍摄、识别、决策、重复' },
-  headline: {
-    en: 'Food Health Feedback Model explains the logic behind Pai Li Shi: capture food, recognize ingredients, return feedback, and guide the next choice.',
-    zh: '食物健康反馈模型解释拍立食背后的逻辑：拍摄食物、识别食材、返回反馈，并引导下一次选择。',
-  },
-  sections: [
-    {
-      title: { en: 'Recognition Loop', zh: '识别闭环' },
-      body: {
-        en: 'The model starts from the camera moment and follows how recognition becomes actionable feedback.',
-        zh: '模型从拍摄瞬间开始，追踪识别结果如何变成可行动反馈。',
-      },
-    },
-    {
-      title: { en: 'Feedback Structure', zh: '反馈结构' },
-      body: {
-        en: 'Health advice, recommendations, and social expression are sequenced so the product does not stop at detection.',
-        zh: '健康建议、推荐与社交表达被排成连续结构，让产品不止停留在识别。',
-      },
-    },
-    {
-      title: { en: 'Visual Standard', zh: '视觉标准' },
-      body: {
-        en: 'The page keeps the accepted Pai Li Shi green-toned phone presentation and avoids unrelated dark tech compositions.',
-        zh: '页面保持已确认的拍立食浅绿色手机展示标准，避免无关的深色科技拼贴方向。',
-      },
-    },
-    {
-      title: { en: 'Relationship To Pai Li Shi', zh: '与拍立食的关系' },
-      body: {
-        en: 'This is the logic layer behind the mobile product, useful for explaining the system without duplicating the main case.',
-        zh: '这是移动端产品背后的逻辑层，用来解释系统，而不是重复主案例。',
-      },
-    },
-  ],
-};
-
 const pinnedStories = [
   {
     id: 'ai-product',
@@ -2333,7 +2189,7 @@ const pinnedStories = [
       zh: '这一层关注 Pantone、表面工艺、供应链沟通、复用降本，以及视觉决策如何进入生产。',
     },
     image: '/portfolio/capstone-watch-wall-card.png',
-    projects: ['xiaomi-cmf', 'cat-turntable', 'cmf-electronics'],
+    projects: ['xiaomi-cmf', 'cat-turntable'],
   },
   {
     id: 'systems',
@@ -5190,11 +5046,8 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
     if (src.includes('cbs5502-data-cleaning.png')) {
       return 'detail-media-source-contain';
     }
-    if (src.includes('hydrotherapy-clean.jpg') || src.includes('cmf-electronics-source-cover.jpg')) {
+    if (src.includes('hydrotherapy-clean.jpg')) {
       return 'detail-media-fit-light';
-    }
-    if (src.includes('food-health-feedback-model-board.png')) {
-      return 'detail-media-source-contain detail-media-full-contain detail-media-board-light';
     }
     return undefined;
   };
@@ -6103,12 +5956,10 @@ const agentProjectAliases = {
   'smart-waste': ['便携式业务手提箱', 'portable business case', '便携', '业务', 'portable'],
   'horizontal-precision-storage': ['卧式高精度柜', '卧式柜', '固废称重', 'horizontal high-precision cabinet'],
   'vertical-precision-storage': ['立式高精度柜', '立式柜', '高精度柜', '精密暂存', '材料暂存', 'UFEI', '优废', '优费', 'precision cabinet'],
-  'cmf-electronics': ['电子产品', 'cmf', '材料档案', '色板'],
   cbs5502: ['cbs5502', '耳机', '量产', '骨传导'],
   'miro-governance': ['miro governance', '系统', '治理', '协作'],
   'tcm-systems': ['中医系统', '知识图谱系统', '数据结构'],
 
-  'food-health-model': ['食物健康', '健康模型', 'nutrition'],
 };
 
 function normalizeAgentText(value) {
