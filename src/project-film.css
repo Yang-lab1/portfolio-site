@@ -1,0 +1,71 @@
+main.detail-page.film-detail {
+  padding-top: 68px;
+  padding-inline: 0;
+  --art-pad: var(--page-x, 4.3vw);
+}
+
+.film-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  main.detail-page.film-detail {
+    padding-top: 52px;
+    --art-pad: 5.5vw;
+  }
+
+  .film-detail .cab-stage .back-button {
+    top: 14px;
+    left: 4.5vw;
+    font-size: 13px;
+  }
+
+  .film-detail .detail-hero {
+    display: block;
+    margin: 0;
+    padding: 32px 74px 34px 5.5vw;
+  }
+
+  .film-detail .detail-title h1 {
+    font-size: clamp(26px, 7.3vw, 36px);
+    line-height: 1.1;
+    margin: 12px 0 16px;
+    text-wrap: balance;
+  }
+
+  .film-detail .detail-title p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .film-detail .detail-meta {
+    border: 0;
+    padding: 0;
+    margin: 24px 0 0;
+  }
+
+  .film-detail .detail-meta div {
+    display: grid;
+    grid-template-columns: max(58px, 4.5em) minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+    padding: 12px 0;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #0002;
+  }
+
+  .film-detail .detail-meta :is(dd, dt) {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}

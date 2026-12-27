@@ -27,6 +27,8 @@ import './mobile-spec.css';
 import './mobile.css';
 import { CabinetStory } from './CabinetStory.jsx';
 import './cabinet-story.css';
+import { ProjectFilm } from './ProjectFilm.jsx';
+import './project-film.css';
 import './collection.css';
 import { WasteFlowCaseStudy } from './wasteflow/WasteFlowBoard.jsx';
 
@@ -501,6 +503,7 @@ const projects = [
     year: '2025',
     image: '/portfolio/momenta-green-cover.png',
     detailVideo: '/portfolio/momenta-software-intro-h264.mp4',
+    detailVideoPoster: '/portfolio/momenta-software-intro-poster.png',
     detailMediaLabel: { en: 'App prototype', zh: 'App \u539f\u578b' },
     gallery: momentaSoftwareGallery,
     role: {
@@ -4995,6 +4998,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
   const mediaGridRef = useRef(null);
   const rawDetailMedia = project.gallery?.length ? project.gallery : project.image ? [project.image] : [];
   const detailVideo = project.detailVideo || '';
+  const hasFilmCover = Boolean(detailVideo && project.detailVideoPoster);
   const referenceHeroMedia = {};
   const heroMedia = referenceHeroMedia[project.id];
   const detailMedia =
@@ -5125,11 +5129,21 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
   }, [project.id, caseStudy.kind, detailMedia.length]);
 
   return (
-    <main className="detail-page" data-project-id={project.id}>
-      <button className="back-button" type="button" onClick={onBack}>
-        <ChevronLeft size={18} />
-        {copy[lang].back}
-      </button>
+    <main className={hasFilmCover ? 'detail-page film-detail' : 'detail-page'} data-project-id={project.id}>
+      {hasFilmCover ? (
+        <ProjectFilm
+          key={project.id}
+          project={project}
+          lang={lang}
+          onBack={onBack}
+          backLabel={copy[lang].back}
+        />
+      ) : (
+        <button className="back-button" type="button" onClick={onBack}>
+          <ChevronLeft size={18} />
+          {copy[lang].back}
+        </button>
+      )}
       <section className="detail-hero">
         <div className="detail-title">
           <span>{heroCopy.kicker}</span>
@@ -5160,7 +5174,7 @@ function ProjectDetail({ lang, project, onBack, onOpenProject, motionEnabled }) 
         <WasteFlowCaseStudy />
       ) : (
       <section ref={mediaGridRef} className={`detail-media-grid detail-media-${mediaKind} detail-media-project-${project.id}${project.fullBleedGallery ? " detail-media-edge" : ""}`}>
-        {detailVideo ? (
+        {detailVideo && !hasFilmCover ? (
           <figure className="detail-media-video-frame">
             <video src={detailVideo} autoPlay muted loop playsInline controls preload="metadata" />
             <figcaption>{detailMediaLabel}</figcaption>
