@@ -12,7 +12,23 @@ main.detail-page.film-detail {
   object-fit: cover;
 }
 
+[data-project-id="miro-hardware"] .film-poster {
+  object-position: 66% center;
+}
+
+[data-project-id="cross-ripple"] .film-poster {
+  object-position: 13% center;
+}
+
 @media (max-width: 760px) {
+  [data-project-id="miro-hardware"] .film-poster {
+    object-position: 75% center;
+  }
+
+  [data-project-id="cross-ripple"] .film-poster {
+    object-position: 7% center;
+  }
+
   main.detail-page.film-detail {
     padding-top: 52px;
     --art-pad: 5.5vw;

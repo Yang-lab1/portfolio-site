@@ -577,6 +577,7 @@ const projects = [
     hiddenFromArchive: true,
     mediaOnlyDetail: true,
     detailVideo: '/portfolio/momenta-touch-video-v2.mp4',
+    detailVideoPoster: '/portfolio/momenta-detail-01.png',
     gallery: [
       '/portfolio/momenta-detail-01.png',
       '/portfolio/momenta-detail-02.png',
@@ -623,6 +624,7 @@ const projects = [
     hiddenFromArchive: true,
     mediaOnlyDetail: true,
     detailVideo: '/portfolio/miro-hardware-detail-video.mp4',
+    detailVideoPoster: '/portfolio/miro-hardware-detail-04.png',
     gallery: [
       '/portfolio/miro-hardware-detail-01.png',
       '/portfolio/miro-hardware-detail-02.png',
@@ -655,6 +657,7 @@ const projects = [
     imageFit: 'cover',
     mediaOnlyDetail: true,
     detailVideo: '/portfolio/watsu-detail-video.mp4',
+    detailVideoPoster: '/portfolio/watsu-detail-06.png',
     gallery: [
       '/portfolio/watsu-detail-01.png',
       '/portfolio/watsu-detail-02.png',
