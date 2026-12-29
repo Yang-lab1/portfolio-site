@@ -213,6 +213,7 @@ function hasDirectProjectSignal(candidate, query) {
   const compactQuery = compactText(query);
   if (!candidate || !compactQuery) return false;
 
+  if (candidate.named) return true;
   return projectIdentityTokens(candidate).some((token) => {
     if (compactQuery === token || compactQuery.includes(token)) return true;
     return compactQuery.length >= 3 && token.includes(compactQuery);
@@ -227,7 +228,7 @@ function scoreSemanticCandidate(candidate, query) {
   const titleZh = compactText(getLocalized(candidate.title, 'zh'));
   const titleEn = compactText(getLocalized(candidate.title, 'en'));
   const projectId = compactText(candidate.projectId);
-  let score = 0;
+  let score = candidate.named ? 100 : 0;
 
   if (!compactQuery) return 0;
 

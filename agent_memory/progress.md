@@ -1141,3 +1141,8 @@ The horizontal cabinet story uses press-six.png with the original panel readouts
 - Playwright QA：桌面左右边距均为 `76px`，移动端均为 `22px`，差值均为 `0px`；标签不存在、横向溢出为 `0`、浏览器错误为 `0`。
 - 截图位于 `tmp/portable-detail-header-v1/desktop-top.png` 和 `mobile-top.png`。
 - 用户已确认并要求推送 GitHub；状态：随本次修复提交推送 `main`，不额外手动部署。
+
+## 第一阶段 · 本地核验完成，基线 67c709b
+- 公开项目随作品菜单生成，项目名称由记录读取，旧路由和补充词统一维护在 src/lib/projectDictionary.js。UFEI 旧地址原始归属见 864038a。
+- 37 个项目和 19 个代表作入口、4 个重定向、5 支影片已通过构建检查。新增项目或别名时执行 npm run verify:projects，npm run build 也会先检查。
+- 水疗辅具改为渐进式 MP4。保留原音视频流。电脑和触屏模拟核验记录在作品集工作区的「影片封面预览/第一阶段核验」。AI 接口使用本地模拟。本地检查通过后已获发布授权。

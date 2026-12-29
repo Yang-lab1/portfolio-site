@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "verify:projects": "node tools/verify-project-index.mjs",
+    "build": "node tools/verify-project-index.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "preview:static": "node tools/serve-dist.mjs",
     "prepare:helix": "node tools/prepare-helix-frames.mjs",

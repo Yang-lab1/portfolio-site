@@ -4,7 +4,8 @@ tmp
 release
 remotion-hero
 source-helix-frames
-tools
+tools/*
+!tools/verify-project-index.mjs
 
 public/portfolio/libai-detail-*.png
 public/portfolio/momenta-source-*

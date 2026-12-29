@@ -894,3 +894,8 @@ Phase 68 is active. The former Li Bai project/module has been replaced by the so
 - [x] User visual approval received.
 - [x] Push the approved fix to GitHub `main`.
 - **Status:** approved for the current GitHub push; no separate manual deployment requested.
+
+## 第一阶段 · 影片、旧链接与助手
+- [x] 以 67c709b 为基础核对旧地址，统一项目字典，修正错误关联并加入构建检查。
+- [x] 无损重封装水疗影片，验证实际播放、封面、菜单、详情与错误响应。
+- [ ] 已获发布授权，推送后核验两站，复测国际站水疗影片的实际首播时间。

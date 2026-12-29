@@ -1,3 +1,4 @@
+import { createProjectIndex, projectDictionary, slugFor } from './lib/projectDictionary.js';
 import { collection } from './collection.js';
 import { CaseExperience } from './CaseExperience.jsx';
 import { BonePanel } from './BonePanel.jsx';
@@ -307,7 +308,7 @@ const momentaSoftwareGallery = [
   },
 ];
 
-const projects = [
+const projectRecords = [
   {
     id: 'miro',
     category: 'digital',
@@ -656,7 +657,7 @@ const projects = [
     wallGroup: 'watsu',
     imageFit: 'cover',
     mediaOnlyDetail: true,
-    detailVideo: '/portfolio/watsu-detail-video.mp4',
+    detailVideo: '/portfolio/watsu-detail-video.mp4?v=2',
     detailVideoPoster: '/portfolio/watsu-detail-06.png',
     gallery: [
       '/portfolio/watsu-detail-01.png',
@@ -1266,10 +1267,6 @@ const projectShortCopy = {
     en: 'Structured job-learning dashboard with maps and review loops.',
     zh: '用地图和复习节奏组织求职学习。',
   },
-  sport: {
-    en: 'Local-first fitness form coach with camera pose tracking and reports.',
-    zh: '本地优先的摄像头姿态训练质检与报告系统。',
-  },
   momenta: {
     en: 'SwiftUI AI music prototype with context-signal and interaction evidence.',
     zh: 'SwiftUI AI 音乐原型，以及情境信号与交互证据。',
@@ -1440,6 +1437,9 @@ const workMenuCategories = [
     ]
   }
 ];
+
+const projectIndex = createProjectIndex(projectRecords, workMenuCategories);
+const projects = projectIndex.projects;
 
 const workMenuProjectLabels = {
   'vertical-precision-storage': { en: 'Vertical High-Precision Cabinet', zh: '立式高精度柜' },
@@ -2181,7 +2181,7 @@ const pinnedStories = [
       zh: '不是把硬件当成孤立效果图，而是说明形态、人机和设备逻辑如何从有限源图与真实约束里长出来。',
     },
     image: '/portfolio/smart-waste-panel-source.jpg',
-    projects: ['cross-ripple', 'smart-waste', 'ufei-precision-cabinet'],
+    projects: ['cross-ripple', 'smart-waste', 'vertical-precision-storage'],
   },
   {
     id: 'cmf',
@@ -2209,7 +2209,7 @@ const pinnedStories = [
       zh: '地图、图谱、Schema、治理说明和语言处理流程被组织成可以阅读、比较和交接的界面系统。',
     },
     image: '/portfolio/tcm-graph-clean.jpg',
-    projects: ['momenta', 'tcm-kg', 'miro-governance'],
+    projects: ['momenta', 'tcm-kg', 'miro'],
   },
 ];
 
@@ -2500,19 +2500,10 @@ function hasProjectDetailMedia(project) {
   return Boolean(project?.image || project?.gallery?.length);
 }
 
-const projectRouteSlugs = {
-  momenta: 'momenta-software',
-  'momenta-touch': 'momenta-hardware',
-};
-
-const projectIdsByRouteSlug = Object.fromEntries(
-  Object.entries(projectRouteSlugs).map(([projectId, routeSlug]) => [routeSlug, projectId]),
-);
-
 function getProjectIdFromLocation() {
   if (typeof window === 'undefined') return null;
   const routeSlug = new URLSearchParams(window.location.search).get('project');
-  const projectId = projectIdsByRouteSlug[routeSlug] || routeSlug;
+  const projectId = projectIndex.resolve(routeSlug);
   const project = projects.find((item) => item.id === projectId);
   return hasProjectDetailMedia(project) ? project.id : null;
 }
@@ -2521,7 +2512,7 @@ function syncProjectLocation(projectId, { replace = false } = {}) {
   if (typeof window === 'undefined') return;
   const url = new URL(window.location.href);
   if (projectId) {
-    url.searchParams.set('project', projectRouteSlugs[projectId] || projectId);
+    url.searchParams.set('project', slugFor(projectId));
   } else {
     url.searchParams.delete('project');
   }
@@ -2942,6 +2933,11 @@ function App() {
     return new URLSearchParams(window.location.search).get('workMenuTheme') === 'light' ? 'light' : 'dark';
   });
   const selected = projects.find((project) => project.id === selectedId);
+  useEffect(() => {
+    if (selected && new URLSearchParams(window.location.search).get('project') !== slugFor(selected.id)) {
+      syncProjectLocation(selected.id, { replace: true });
+    }
+  }, [selected]);
   const motion = useMotionProfile();
   const pinEnabled = !selected && !motion.reduced && !motion.mobile;
 
@@ -2964,7 +2960,11 @@ function App() {
   }, [lang]);
 
   useEffect(() => {
-    const handlePopState = () => setSelectedId(getProjectIdFromLocation());
+    const handlePopState = () => {
+      const id = getProjectIdFromLocation();
+      if (id) syncProjectLocation(id, { replace: true });
+      setSelectedId(id);
+    };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
@@ -5753,7 +5753,7 @@ function buildAgentCandidateV2(project, score) {
 
   return {
     projectId: project.id,
-    route: `/?project=${project.id}`,
+    route: `/?project=${slugFor(project.id)}`,
     category: project.category || null,
     score,
     aliases: agentProjectAliases[project.id] || [],
@@ -5858,7 +5858,7 @@ function buildAgentKnowledgeBaseV2() {
       id: `project-${project.id}`,
       kind: 'project',
       projectId: project.id,
-      route: `/?project=${project.id}`,
+      route: `/?project=${slugFor(project.id)}`,
       category: project.category || null,
       title: {
         zh: titleZh,
@@ -5955,29 +5955,9 @@ function buildAgentKnowledgeBaseV2() {
   return [...profileDocs, ...achievementDocs, ...projectDocs];
 }
 
-const agentProjectAliases = {
-  miro: ['miro', '协作', '治理', 'collaboration', 'prototype'],
-  palifood: ['拍立食', '拍历史', '派历史', '食物识别', '健康反馈', 'palifood', 'pai li shi'],
-
-  'tcm-kg': ['中医', '知识图谱', 'tcm', '药材'],
-  'offer-quest': ['offer', '求职', '面试', 'job learning quest'],
-  sport: ['wasteflow', 'waste flow', 'reuse agent', 'design reuse', 'ai agent', '设计复用', '方案复用', '智能体', '工业设计流程', 'rhino', 'keyshot'],
-  momenta: ['momenta', '自动驾驶', '地图', 'map'],
-  'cross-ripple': ['水疗', 'watsu', '复健', '训练设备', 'hydrotherapy'],
-  'cup-cup': ['cup', '复合转盘', '小家电'],
-  'heart-bracelet': ['小米手表', 'Xiaomi Smartwatch', 'LS11-P', 'heart-bracelet'],
-  'opera-ruler': ['川剧', '画戏', '云形板', '云形画尺', '儿童', '绘画工具', '文化启蒙', 'Sichuan Opera', 'Huaxi', 'cloud-shaped drawing board'],
-  'capstone-device': ['毕业设计', '水疗', '复健', '训练设备'],
-  'xiaomi-cmf': ['小米', 'cmf', '骨传导', '耳机', '量产'],
-  'cat-turntable': ['猫玩具', '复合转盘', '宠物', 'cat toy'],
-  'smart-waste': ['便携式业务手提箱', 'portable business case', '便携', '业务', 'portable'],
-  'horizontal-precision-storage': ['卧式高精度柜', '卧式柜', '固废称重', 'horizontal high-precision cabinet'],
-  'vertical-precision-storage': ['立式高精度柜', '立式柜', '高精度柜', '精密暂存', '材料暂存', 'UFEI', '优废', '优费', 'precision cabinet'],
-  cbs5502: ['cbs5502', '耳机', '量产', '骨传导'],
-  'miro-governance': ['miro governance', '系统', '治理', '协作'],
-  'tcm-systems': ['中医系统', '知识图谱系统', '数据结构'],
-
-};
+const agentProjectAliases = Object.fromEntries(
+  projects.map(({ id }) => [id, projectDictionary[id]?.names ?? []]),
+);
 
 function normalizeAgentText(value) {
   return String(value || '').trim().toLowerCase();
@@ -6179,13 +6159,22 @@ function AgentOrb({ lang, onOpenProject }) {
     const rawQuery = query.trim();
     if (!rawQuery) return;
 
+    const mentioned = projectIndex.mentioned(rawQuery);
+    const eligible = (id) => !mentioned.size || mentioned.has(id);
     const rankedProjects = projects
-      .filter(hasProjectDetailMedia)
-      .map((project) => ({ project, score: scoreAgentProject(project, rawQuery) }))
+      .filter(project => eligible(project.id) && hasProjectDetailMedia(project))
+      .map((project) => ({ project, score: scoreAgentProject(project, rawQuery) + (mentioned.has(project.id) ? 100 : 0) }))
       .sort((left, right) => right.score - left.score);
 
     const matches = rankedProjects.filter(({ score }) => score > 0).slice(0, 6);
-    const candidates = rankedProjects.slice(0, 10).map(({ project, score }) => buildAgentCandidateV2(project, score));
+    const candidates = rankedProjects
+      .filter(({ score }) => score > 0)
+      .slice(0, 10)
+      .map(({ project, score }) => ({
+        ...buildAgentCandidateV2(project, score),
+        named: mentioned.has(project.id),
+      }));
+    const knowledgeBase = buildAgentKnowledgeBaseV2().filter(doc => !doc.projectId || eligible(doc.projectId));
     const requestId = requestSeqRef.current + 1;
     requestSeqRef.current = requestId;
 
@@ -6199,7 +6188,7 @@ function AgentOrb({ lang, onOpenProject }) {
         lang,
         profile: buildAgentProfileSnapshotV2(),
         candidates,
-        knowledgeBase: buildAgentKnowledgeBaseV2(),
+        knowledgeBase,
       });
       if (requestSeqRef.current !== requestId) return;
 
@@ -6227,7 +6216,7 @@ function AgentOrb({ lang, onOpenProject }) {
         lang,
         profile: buildAgentProfileSnapshotV2(),
         candidates,
-        knowledgeBase: buildAgentKnowledgeBaseV2(),
+        knowledgeBase,
       });
 
       if (fallbackDecision.mode === 'navigate' && fallbackDecision.projectId) {
