@@ -899,8 +899,8 @@ const projectRecords = [
       },
       null,
       {
-        en: 'The finished ABS product turns a large industrial process into a meeting-room experience. I led form, CMF, internal layout, HMI, and opening logic while coordinating software, electronics, assembly, and suppliers through delivery.',
-        zh: '最终量产的 ABS 产品，把庞大的工业流程带进了会议室。我负责造型、CMF、内部布局、人机交互与开合逻辑，并以项目经理身份推动软件、硬件、装配及供应商协同落地。',
+        en: 'The finished ABS product turns a large industrial process into a meeting-room experience. I led the industrial design, including the form, CMF, internal layout, user interface, and opening mechanism.',
+        zh: '最终量产的 ABS 产品，把庞大的工业流程带进了会议室。我主导工业设计，负责造型、CMF、内部布局、人机交互与开合逻辑。',
       },
     ],
     mediaAnnotations: {
@@ -973,8 +973,8 @@ const projectRecords = [
       ],
     },
     role: {
-      en: 'Industrial design lead and project management: form, internal layout, HMI, opening logic, CMF, and cross-team delivery',
-      zh: '工业设计主导与项目管理：造型、内部布局、人机交互、开合逻辑、CMF 与跨团队落地',
+      en: 'Industrial Design Lead',
+      zh: '工业设计主导',
     },
     summary: {
       en: 'A mass-produced ABS demonstration terminal that compresses a full solid-waste intake workflow into a portable case for customer meetings.',

@@ -40,33 +40,43 @@ main.detail-page.film-detail {
     font-size: 13px;
   }
 
+  main[data-project-id="smart-waste"] .detail-hero {
+    display: block;
+    margin: 0;
+    padding: 18px 0 25px;
+  }
+
   .film-detail .detail-hero {
     display: block;
     margin: 0;
     padding: 32px 74px 34px 5.5vw;
   }
 
-  .film-detail .detail-title h1 {
+  .film-detail .detail-title h1,
+  main[data-project-id="smart-waste"] .detail-title h1 {
     font-size: clamp(26px, 7.3vw, 36px);
     line-height: 1.1;
     margin: 12px 0 16px;
     text-wrap: balance;
   }
 
-  .film-detail .detail-title p {
+  .film-detail .detail-title p,
+  main[data-project-id="smart-waste"] .detail-title p {
     font-size: 14px;
     line-height: 1.6;
     margin: 0;
     text-wrap: pretty;
   }
 
-  .film-detail .detail-meta {
+  .film-detail .detail-meta,
+  main[data-project-id="smart-waste"] .detail-meta {
     border: 0;
     padding: 0;
     margin: 24px 0 0;
   }
 
-  .film-detail .detail-meta div {
+  .film-detail .detail-meta div,
+  main[data-project-id="smart-waste"] .detail-meta div {
     display: grid;
     grid-template-columns: max(58px, 4.5em) minmax(0, 1fr);
     gap: 8px;
@@ -77,7 +87,8 @@ main.detail-page.film-detail {
     border-top: 1px solid #0002;
   }
 
-  .film-detail .detail-meta :is(dd, dt) {
+  .film-detail .detail-meta :is(dd, dt),
+  main[data-project-id="smart-waste"] .detail-meta :is(dd, dt) {
     margin: 0;
     font-size: 13px;
     line-height: 1.6;
