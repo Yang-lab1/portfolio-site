@@ -40,7 +40,7 @@ main.detail-page.film-detail {
     font-size: 13px;
   }
 
-  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"]) .detail-hero {
+  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"], [data-project-id="wafer-crusher"], [data-project-id="vertical-precision-storage"]) .detail-hero {
     display: block;
     margin: 0;
     padding: 18px 0 25px;
@@ -53,7 +53,7 @@ main.detail-page.film-detail {
   }
 
   .film-detail .detail-title h1,
-  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"]) .detail-title h1 {
+  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"], [data-project-id="wafer-crusher"], [data-project-id="vertical-precision-storage"]) .detail-title h1 {
     font-size: clamp(26px, 7.3vw, 36px);
     line-height: 1.1;
     margin: 12px 0 16px;
@@ -61,7 +61,7 @@ main.detail-page.film-detail {
   }
 
   .film-detail .detail-title p,
-  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"]) .detail-title p {
+  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"], [data-project-id="wafer-crusher"], [data-project-id="vertical-precision-storage"]) .detail-title p {
     font-size: 14px;
     line-height: 1.6;
     margin: 0;
@@ -69,14 +69,14 @@ main.detail-page.film-detail {
   }
 
   .film-detail .detail-meta,
-  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"]) .detail-meta {
+  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"], [data-project-id="wafer-crusher"], [data-project-id="vertical-precision-storage"]) .detail-meta {
     border: 0;
     padding: 0;
     margin: 24px 0 0;
   }
 
   .film-detail .detail-meta div,
-  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"]) .detail-meta div {
+  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"], [data-project-id="wafer-crusher"], [data-project-id="vertical-precision-storage"]) .detail-meta div {
     display: grid;
     grid-template-columns: max(58px, 4.5em) minmax(0, 1fr);
     gap: 8px;
@@ -88,7 +88,7 @@ main.detail-page.film-detail {
   }
 
   .film-detail .detail-meta :is(dd, dt),
-  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"]) .detail-meta :is(dd, dt) {
+  main:is([data-project-id="smart-waste"], [data-project-id="xiaomi-airdots-youth"], [data-project-id="xiaomi-cmf"], [data-project-id="heart-bracelet"], [data-project-id="wafer-crusher"], [data-project-id="vertical-precision-storage"]) .detail-meta :is(dd, dt) {
     margin: 0;
     font-size: 13px;
     line-height: 1.6;
